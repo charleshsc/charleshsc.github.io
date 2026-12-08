@@ -34,3 +34,10 @@
   published_date: 2026-11-02
   cover: /images/blog/fireflash-task-selection.webp
   description: "文章介绍如何在与训练一致的条件下估计基础模型通过率，筛出难度合适、能提供学习信号的任务。"
+
+- title: "从 Terminal-Bench Science 看，下一代 AI 还需要学会什么？"
+  url: "https://bubble65.github.io/Terminal-Bench-Science-Analysis/index.html"
+  author: "bubble65"
+  added_order: 8
+  cover: /images/blog/terminal-bench-science.webp
+  description: "Terminal-Bench Science 逐题分析，拆解科研任务的设计与关键领域知识，并对照专家参考解和模型运行轨迹。"
