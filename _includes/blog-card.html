@@ -1,25 +1,28 @@
 {% assign entry = include.entry %}
+{% assign entry_date = entry.published_date | default: entry.research_date %}
 {% if include.repost %}
   {% assign entry_url = entry.url %}
+  {% assign entry_type = 'repost' %}
+  {% assign entry_label = '转载' %}
 {% else %}
   {% assign entry_url = entry.url | relative_url %}
+  {% assign entry_type = 'original' %}
+  {% assign entry_label = '原创' %}
 {% endif %}
-<article class="blog-card{% if include.repost %} blog-card--repost{% endif %}">
-  <h3><a href="{{ entry_url | escape }}">{{ entry.title | escape }}</a></h3>
-  <p>{{ entry.description | escape }}</p>
-  <div class="blog-card__footer">
+<article class="blog-card{% if entry.cover %} blog-card--illustrated{% endif %}" data-article-type="{{ entry_type }}">
+  {% if entry.cover %}
+    <img class="blog-card__cover" src="{{ entry.cover | relative_url }}" alt="" width="640" height="360" decoding="async">
+  {% endif %}
+  <div class="blog-card__body">
+    <span class="blog-card__label">{{ entry_label }}</span>
+    <h2><a href="{{ entry_url | escape }}">{{ entry.title | escape }}</a></h2>
+    <p>{{ entry.description | escape }}</p>
     <div class="blog-meta">
-      {% if include.repost %}
-        <span>来源 · {{ entry.author | escape }}</span>
-      {% else %}
-        {% if entry.author %}<span>{{ entry.author | escape }}</span>{% endif %}
-        {% if entry.research_date %}
-          <time datetime="{{ entry.research_date | date: '%Y-%m-%d' }}">{{ entry.research_date | date: '%Y-%m-%d' }}</time>
-        {% endif %}
+      {% if entry.author %}<span>{% if include.repost %}来源 · {% endif %}{{ entry.author | escape }}</span>{% endif %}
+      {% if entry_date %}
+        <time datetime="{{ entry_date | date: '%Y-%m-%d' }}">{{ entry_date | date: '%Y-%m-%d' }}</time>
       {% endif %}
     </div>
-    <a class="blog-card__action" href="{{ entry_url | escape }}" aria-label="{% if include.repost %}查看原文{% else %}阅读文章{% endif %}：{{ entry.title | escape }}">
-      {% if include.repost %}查看原文 <span aria-hidden="true">↗</span>{% else %}阅读文章 <span aria-hidden="true">→</span>{% endif %}
-    </a>
   </div>
+  <span class="blog-card__arrow" aria-hidden="true">{% if include.repost %}↗{% else %}→{% endif %}</span>
 </article>

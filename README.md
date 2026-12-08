@@ -60,6 +60,7 @@ Some examples:
 
 - For an original post, add a Markdown page under `_pages/blog/` with `layout: blog-post`, `nav_section: /blog/`, a permalink, a title, and a description. The blog index picks it up automatically.
 - For a repost, add the title, source URL, author, and description to `_data/blog_reposts.yml`. The card links to the original site.
+- For either kind of entry, set `added_order` to one more than the highest value across both lists. The blog shows entries with the highest value first.
 
 ## Debug Locally
 

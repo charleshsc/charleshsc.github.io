@@ -1,4 +1,36 @@
 - title: "GLM-5.2 长程任务的 RL 怎么做？"
   url: "https://xiaored5.github.io/Agentic-RL-Most-Detailed-Intro/glm-5.2-longhorizon-rl/GLM-5.2%20%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1%E7%9A%84%20RL%20%E6%80%8E%E4%B9%88%E5%81%9A%EF%BC%9F.html"
   author: "XiaoRed5"
+  added_order: 1
+  cover: /images/blog/glm-long-horizon.webp
   description: "从 CompactionRL 和单轨迹异步优化（SAO）两篇报告出发，拆解 GLM-5.2 怎样压缩上下文，以及怎样把超长的 agentic RL 轨迹纳入训练。"
+
+- title: "19.3 轨迹信用分配"
+  url: "https://walkinglabs.github.io/hands-on-modern-rl/chapter22_agentic/credit-assignment"
+  author: "WalkingLabs · Hands-on Modern RL"
+  added_order: 3
+  cover: /images/blog/credit-assignment.webp
+  description: "通过多轮工具调用的例子，说明如何把最终结果归因到轨迹中的不同步骤，并比较结果奖励、过程奖励与混合奖励。"
+
+- title: "Training frontier knowledge work agents: A 397B RL training guide with SkyRL"
+  url: "https://www.mercor.com/blog/training-frontier-knowledge-work-agents-a-397b-rl-training-guide-with-skyrl/"
+  author: "Mercor & SkyRL"
+  added_order: 4
+  published_date: 2026-09-01
+  cover: /images/blog/skyrl-training.webp
+  description: "记录用 SkyRL 对知识工作智能体做强化学习后训练的完整流程，从环境和采样配置、小规模验证与消融，到 397B 模型训练和评估。"
+
+- title: "RL算法同学如何自己做训推diff对齐"
+  url: "https://zhuanlan.zhihu.com/p/2095863677282996988"
+  author: "haotian"
+  added_order: 5
+  cover: /images/blog/training-inference-diff.webp
+  description: "基于vllm开源的训推diff-skill，探索如何进行算子训推diff对齐"
+
+- title: "FireFlash: An Open Recipe for Long-Horizon Agentic RL Achieving the Performance-Cost Pareto Frontier"
+  url: "https://agenteconomics.org/posts/agentic-rl-recipe#task-selection"
+  author: "Agent Economics"
+  added_order: 6
+  published_date: 2026-11-02
+  cover: /images/blog/fireflash-task-selection.webp
+  description: "文章介绍如何在与训练一致的条件下估计基础模型通过率，筛出难度合适、能提供学习信号的任务。"

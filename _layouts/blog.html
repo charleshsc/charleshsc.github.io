@@ -11,7 +11,7 @@
       <script defer src="{{ '/assets/js/blog-math.js' | relative_url }}"></script>
     {% endif %}
   </head>
-  <body class="blog">
+  <body class="blog{% if page.body_class %} {{ page.body_class | escape }}{% endif %}">
     {% include masthead.html %}
     <main class="blog-main">
       {{ content }}

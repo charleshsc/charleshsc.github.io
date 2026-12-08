@@ -5,7 +5,9 @@ permalink: /blog/rubric-quality.html
 title: "如何评价 rubric 设计的好坏：下游性能之外的评价方法调研"
 description: "从结构、覆盖、权重、区分度、一致性、鲁棒性和使用效果七个维度，梳理 rubric 的质量指标、相关论文和可直接采用的评测协议。"
 author: "Shengchao Hu"
+cover: /images/blog/rubric-quality.webp
 research_date: 2026-10-26
+added_order: 2
 lang: zh-CN
 math: true
 toc:
