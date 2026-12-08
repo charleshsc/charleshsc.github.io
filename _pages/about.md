@@ -9,6 +9,24 @@ redirect_from:
 ---
 
 <style>
+  .homepage-sections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin: 0 0 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #ebebeb;
+    font-size: 0.8rem;
+  }
+
+  .homepage-sections a {
+    text-decoration: none;
+  }
+
+  .homepage-sections a:hover {
+    text-decoration: underline;
+  }
+
   dl {
     margin-bottom: 60px; /* 调整这个值以获得合适的间距 */
     clear: both;
@@ -266,6 +284,12 @@ redirect_from:
 {% assign gsDataBaseUrl = "https://raw.githubusercontent.com/" | append: site.repository | append: "/" %}
 {% endif %}
 {% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
+
+<nav class="homepage-sections" aria-label="Homepage sections">
+  {% for link in site.data.navigation.homepage %}
+    <a href="{{ link.url }}" target="_self">{{ link.title }}</a>
+  {% endfor %}
+</nav>
 
 <span class='anchor' id='about-me'></span>
 

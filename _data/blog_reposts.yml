@@ -1,0 +1,4 @@
+- title: "GLM-5.2 长程任务的 RL 怎么做？"
+  url: "https://xiaored5.github.io/Agentic-RL-Most-Detailed-Intro/glm-5.2-longhorizon-rl/GLM-5.2%20%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1%E7%9A%84%20RL%20%E6%80%8E%E4%B9%88%E5%81%9A%EF%BC%9F.html"
+  author: "XiaoRed5"
+  description: "从 CompactionRL 和单轨迹异步优化（SAO）两篇报告出发，拆解 GLM-5.2 怎样压缩上下文，以及怎样把超长的 agentic RL 轨迹纳入训练。"

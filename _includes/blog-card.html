@@ -1,0 +1,25 @@
+{% assign entry = include.entry %}
+{% if include.repost %}
+  {% assign entry_url = entry.url %}
+{% else %}
+  {% assign entry_url = entry.url | relative_url %}
+{% endif %}
+<article class="blog-card{% if include.repost %} blog-card--repost{% endif %}">
+  <h3><a href="{{ entry_url | escape }}">{{ entry.title | escape }}</a></h3>
+  <p>{{ entry.description | escape }}</p>
+  <div class="blog-card__footer">
+    <div class="blog-meta">
+      {% if include.repost %}
+        <span>来源 · {{ entry.author | escape }}</span>
+      {% else %}
+        {% if entry.author %}<span>{{ entry.author | escape }}</span>{% endif %}
+        {% if entry.research_date %}
+          <time datetime="{{ entry.research_date | date: '%Y-%m-%d' }}">{{ entry.research_date | date: '%Y-%m-%d' }}</time>
+        {% endif %}
+      {% endif %}
+    </div>
+    <a class="blog-card__action" href="{{ entry_url | escape }}" aria-label="{% if include.repost %}查看原文{% else %}阅读文章{% endif %}：{{ entry.title | escape }}">
+      {% if include.repost %}查看原文 <span aria-hidden="true">↗</span>{% else %}阅读文章 <span aria-hidden="true">→</span>{% endif %}
+    </a>
+  </div>
+</article>

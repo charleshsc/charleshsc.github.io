@@ -56,6 +56,11 @@ Some examples:
         > A: Enter your google scholar homepage and click the paper name. Then you can see the paper ID from `citation_for_view=XXXX`, where `XXXX` is the required paper ID.
 1. Your page will be published at `https://USERNAME.github.io`.
 
+## Blog
+
+- For an original post, add a Markdown page under `_pages/blog/` with `layout: blog-post`, `nav_section: /blog/`, a permalink, a title, and a description. The blog index picks it up automatically.
+- For a repost, add the title, source URL, author, and description to `_data/blog_reposts.yml`. The card links to the original site.
+
 ## Debug Locally
 
 1. Clone your REPO to local using `git clone`.

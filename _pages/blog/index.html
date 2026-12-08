@@ -1,0 +1,33 @@
+---
+layout: blog
+permalink: /blog/
+title: Blog
+description: 记录强化学习、智能体与模型评估的研究，也收录值得读的技术文章。
+lang: zh-CN
+---
+<div class="blog-index">
+  <header class="blog-index__header">
+    <h1>Blog</h1>
+    <p>{{ page.description | escape }}</p>
+  </header>
+
+  <div class="blog-collections">
+    <section aria-labelledby="original-posts">
+      <h2 id="original-posts">原创</h2>
+      <div class="blog-cards">
+        {% assign originals = site.pages | where: "layout", "blog-post" | sort: "research_date" | reverse %}
+        {% for entry in originals %}
+          {% include blog-card.html entry=entry %}
+        {% endfor %}
+      </div>
+    </section>
+    <section aria-labelledby="reposted-posts">
+      <h2 id="reposted-posts">转载</h2>
+      <div class="blog-cards">
+        {% for entry in site.data.blog_reposts %}
+          {% include blog-card.html entry=entry repost=true %}
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>

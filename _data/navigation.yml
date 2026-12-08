@@ -1,22 +1,28 @@
-# main links links
 main:
+  - title: "Homepage"
+    url: "/"
+
+  - title: "Blog"
+    url: "/blog/"
+
+homepage:
   - title: "About Me"
-    url: "/#about-me"
+    url: "#about-me"
 
   - title: "News"
-    url: "/#-news"
+    url: "#-news"
 
   - title: "Publications"
-    url: "/#-publications"
+    url: "#-publications-full-list"
 
   - title: "Honors and Awards"
-    url: "/#-honors-and-awards"
+    url: "#-honors-and-awards"
 
   - title: "Educations"
-    url: "/#-educations"
+    url: "#-educations"
 
   - title: "Service"
-    url: "/#-service"
+    url: "#-service"
 
   - title: "Internships"
-    url: "/#-internships"
+    url: "#-internships"

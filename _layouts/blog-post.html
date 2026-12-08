@@ -1,0 +1,30 @@
+---
+layout: blog
+---
+<article class="blog-article">
+  <header class="blog-article__header">
+    <a class="blog-article__back" href="{{ '/blog/' | relative_url }}">← 返回 Blog</a>
+    <h1>{{ page.title | escape }}</h1>
+    <div class="blog-meta">
+      {% if page.author %}<span>{{ page.author | escape }}</span>{% endif %}
+      {% if page.research_date %}
+        <span>调研于 <time datetime="{{ page.research_date | date: '%Y-%m-%d' }}">{{ page.research_date | date: '%Y-%m-%d' }}</time></span>
+      {% endif %}
+    </div>
+  </header>
+  <div class="blog-article__layout{% if page.toc %} blog-article__layout--with-toc{% endif %}">
+    {% if page.toc %}
+      <nav class="blog-toc" aria-labelledby="blog-toc-heading">
+        <h2 id="blog-toc-heading">目录</h2>
+        <ul>
+          {% for section in page.toc %}
+            <li><a href="#{{ section.id | escape }}">{{ section.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+    <div class="blog-article__content">
+      {{ content | replace: '<table', '<div class="blog-table" tabindex="0" role="region" aria-label="可横向滚动的表格"><table' | replace: '</table>', '</table></div>' }}
+    </div>
+  </div>
+</article>

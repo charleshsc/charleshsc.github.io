@@ -34,30 +34,34 @@
 }
 
 .masthead__menu {
-
   ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
     margin: 0;
     padding: 0;
-    clear: both;
     list-style-type: none;
   }
-}
 
-.masthead__menu-home-item {
-  @include breakpoint($medium) {
-    display: block !important;
+  li {
+    margin: 0;
   }
-  display: none !important;
-}
 
-.masthead__menu-item {
-  display: block;
-  list-style-type: none;
-  white-space: nowrap;
+  a {
+    display: block;
+    padding: 0.45rem 0.1rem;
+    border-bottom: 2px solid transparent;
+    color: $masthead-link-color;
 
-  &--lg {
-    padding-right: 2em;
-    font-weight: 700;
+    &:hover,
+    &[aria-current] {
+      color: $masthead-link-color-hover;
+      border-bottom-color: currentColor;
+    }
+
+    &[aria-current] {
+      font-weight: 700;
+    }
   }
 }
 
