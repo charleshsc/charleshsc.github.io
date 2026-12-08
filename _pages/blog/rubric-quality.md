@@ -1,5 +1,6 @@
 ---
 layout: blog-post
+blog_original: true
 nav_section: /blog/
 permalink: /blog/rubric-quality.html
 title: "如何评价 rubric 设计的好坏：下游性能之外的评价方法调研"

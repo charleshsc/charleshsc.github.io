@@ -22,10 +22,10 @@ body_class: blog--index
   </div>
 
   <section class="blog-cards" aria-label="文章列表">
-    {% assign originals = site.pages | where: "layout", "blog-post" %}
+    {% assign originals = site.pages | where: "blog_original", true %}
     {% assign entries = originals | concat: site.data.blog_reposts | sort: "added_order" | reverse %}
     {% for entry in entries %}
-      {% if entry.layout == "blog-post" %}
+      {% if entry.blog_original %}
         {% include blog-card.html entry=entry %}
       {% else %}
         {% include blog-card.html entry=entry repost=true %}
