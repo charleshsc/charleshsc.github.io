@@ -577,6 +577,18 @@ My current research interests focus on three key areas:
 <div class="experience-card">
   <div class="experience-info">
     <div class="experience-title">
+      <a href="https://hunyuan.tencent.com/">Hunyuan</a>, Tencent
+    </div>
+    <div class="experience-role">Qingyun, 2026.04-now</div>
+  </div>
+  <div class="experience-logo">
+    <img src="../images/hy.png" alt="Tencent Hunyuan Logo" />
+  </div>
+</div>
+
+<div class="experience-card">
+  <div class="experience-info">
+    <div class="experience-title">
       <a href="https://job.xiaohongshu.com/">Hi Lab</a>, Xiaohongshu Inc.
     </div>
     <div class="experience-role">Red Star, 2025.11-2026.03</div>
