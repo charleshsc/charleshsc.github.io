@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-62 -16 604 340" role="img" aria-label="学生生成轨迹，按题送给数学、代码或工具教师，教师返回逐步反馈，用来更新同一个学生">
+<rect x="-62" y="-16" width="604" height="340" fill="#f2f5eb"/><defs>
+  <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#8eaca0" opacity=".48"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#195d52"/></marker>
+  <g id="token"><rect x="-5" y="-5" width="10" height="10" rx="2" fill="currentColor" stroke="#fcfbf7" stroke-width="1.5"/></g>
+</defs>
+<rect width="480" height="306" fill="url(#dots)"/>
+<g fill="none" stroke="#195d52" stroke-width="1.7">
+  <path d="M401 202 V244 Q401 268 377 268 H61 Q37 268 37 244 V172" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+  <path d="M37 139 V69 Q37 53 53 53 H101 M37 153 H101 M37 162 V222 Q37 237 52 237 H101" opacity=".72"/>
+  <path d="M206 53 C282 53 266 129 348 129" stroke="#1d7967" marker-end="url(#arrow)"/>
+  <path d="M206 149 H343" stroke="#aa552f" marker-end="url(#arrow)"/>
+  <path d="M206 237 C284 237 266 170 348 170" stroke="#47699a" marker-end="url(#arrow)"/>
+</g>
+<g font-family="PingFang SC, sans-serif" text-anchor="middle" font-size="15" font-weight="600">
+  <rect x="16" y="132" width="42" height="35" rx="5" fill="#193b39"/>
+  <text x="37" y="155" fill="#fff">域</text>
+  <g fill="#fcfbf7" stroke-width="1.6">
+    <rect x="93" y="25" width="115" height="56" rx="5" stroke="#1d7967"/>
+    <rect x="93" y="121" width="115" height="56" rx="5" stroke="#aa552f"/>
+    <rect x="93" y="209" width="115" height="56" rx="5" stroke="#47699a"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="27">
+    <text x="119" y="62" fill="#1d7967">∑</text>
+    <text x="119" y="156" fill="#aa552f" font-size="20">{ }</text>
+  </g>
+  <g fill="none" stroke="#47699a" stroke-width="2"><path d="M112 231H126V244H112Z"/><circle cx="112" cy="231" r="4" fill="#fcfbf7"/><circle cx="126" cy="244" r="4" fill="#fcfbf7"/></g>
+  <g fill="#193b39"><text x="165" y="59">数学</text><text x="165" y="155">代码</text><text x="165" y="243">工具</text></g>
+  <circle cx="401" cy="149" r="50" fill="#e3efe9" stroke="#195d52" stroke-width="1.6"/>
+  <circle cx="401" cy="149" r="43" fill="#193b39"/>
+  <text x="401" y="148" fill="#fff" font-size="18">学生</text>
+  <text x="401" y="170" fill="#c2e2d5" font-family="Georgia,serif" font-weight="400" font-size="20" font-style="italic">pθ</text>
+  <g fill="#365c53" font-size="14"><text x="302" y="37">逐 token 反馈</text><text x="222" y="294">学生生成轨迹，按任务分发</text></g>
+</g>
+<g color="#1d7967"><use href="#token" x="237" y="58"/><use href="#token" x="272" y="84"/><use href="#token" x="305" y="116"/></g>
+<g color="#aa552f"><use href="#token" x="237" y="149"/><use href="#token" x="272" y="149"/><use href="#token" x="307" y="149"/></g>
+<g color="#47699a"><use href="#token" x="237" y="232"/><use href="#token" x="272" y="209"/><use href="#token" x="305" y="182"/></g>
+</svg>
