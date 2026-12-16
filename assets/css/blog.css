@@ -387,7 +387,8 @@
 }
 
 .blog-article__content h2,
-.blog-article__content h3 {
+.blog-article__content h3,
+.blog-article__content h4 {
   color: var(--blog-ink);
   font-family: inherit;
   line-height: 1.4;
@@ -402,6 +403,16 @@
 .blog-article__content h3 {
   margin: 1.7rem 0 0.65rem;
   font-size: 1.12rem;
+}
+
+.blog-article__content h4 {
+  margin: 1.4rem 0 0.6rem;
+  font-size: 1rem;
+}
+
+.blog-article__content pre {
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .blog-article__content p,
@@ -433,6 +444,7 @@
 }
 
 .blog-table {
+  position: relative;
   max-width: 100%;
   margin: 0 0 1.3rem;
   overflow-x: auto;
@@ -474,6 +486,10 @@
 
 .blog-table--papers th:first-child {
   min-width: 9rem;
+}
+
+.blog-table--papers th:nth-child(2) {
+  min-width: 10rem;
 }
 
 .blog-table .katex {
