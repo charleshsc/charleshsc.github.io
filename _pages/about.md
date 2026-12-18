@@ -335,6 +335,7 @@ My current research interests focus on three key areas:
   }
 </style>
 <ul style="list-style-type: none; padding-left: 0; margin: 0;">
+  <li><em>[Dec. 2026]</em> One paper is accepted to ICLR 2027.</li>
   <li><em>[Aug. 2026]</em> One paper about GUI agent is released!</li>
   <li><em>[Jun. 2026]</em> One paper is accepted to PR.</li>
   <li><em>[Jan. 2026]</em> Three papers are accepted to ICLR 2026.</li>
@@ -359,6 +360,17 @@ My current research interests focus on three key areas:
 
 # 📝 Publications ([Full List](https://scholar.google.com/citations?user=dOsBnNkAAAAJ&hl=zh-CN&oi=ao))
 
+<div style="text-align: left; margin: 20px 0; font-size: 1.5em; color: #666;">
+2027
+</div>
+<ul>
+    <li>
+      Dynamic Tuning of Weight Decay: Stability Analysis and Empirical Scheduling
+      <br>Peng Wang, Zhiyuan Yu, <b>Shengchao Hu</b>, Shi Fu, Enneng Yang, Guodong Zheng, Qiyang Zhou, Qixin Zhang, Yan Sun, Shiwei Liu, Li Shen<br>
+      <i>International Conference on Learning Representations (<b>ICLR</b>), <b><font color="red">CCF-A</font></b>, 2027</i><br>
+      [<a href="https://openreview.net/forum?id=BOgmEeV0Rl">Paper</a>][<a href="https://openreview.net/forum?id=BOgmEeV0Rl">Code</a>]
+    </li>
+</ul>
 <div style="text-align: left; margin: 20px 0; font-size: 1.5em; color: #666;">
 2026
 </div>
