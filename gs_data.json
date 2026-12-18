@@ -1,0 +1,192 @@
+{
+  "citedby": 1540,
+  "updated": "2026-12-18T07:37:49+00:00",
+  "publications": {
+    "dOsBnNkAAAAJ:u5HHmVD_uO8C": {
+      "bib": {
+        "title": "St-p3: End-to-end vision-based autonomous driving via spatial-temporal feature learning"
+      },
+      "num_citations": 773
+    },
+    "dOsBnNkAAAAJ:d1gkVwhDpl0C": {
+      "bib": {
+        "title": "On transforming reinforcement learning with transformers: The development trajectory"
+      },
+      "num_citations": 166
+    },
+    "dOsBnNkAAAAJ:qjMakFHDy7sC": {
+      "bib": {
+        "title": "Learning Multi-Agent Communication from Graph Modeling Perspective"
+      },
+      "num_citations": 143
+    },
+    "dOsBnNkAAAAJ:zYLM7Y9cAGgC": {
+      "bib": {
+        "title": "Q-value regularized transformer for offline reinforcement learning"
+      },
+      "num_citations": 80
+    },
+    "dOsBnNkAAAAJ:Y0pCki6q_DkC": {
+      "bib": {
+        "title": "Locally Estimated Global Perturbations are Better than Local Perturbations for Federated Sharpness-aware Minimization"
+      },
+      "num_citations": 66
+    },
+    "dOsBnNkAAAAJ:4TOpqqG69KYC": {
+      "bib": {
+        "title": "Redsearcher: A scalable and cost-efficient framework for long-horizon search agents"
+      },
+      "num_citations": 59
+    },
+    "dOsBnNkAAAAJ:hqOjcs7Dif8C": {
+      "bib": {
+        "title": "Graph decision transformer for offline reinforcement learning"
+      },
+      "num_citations": 50
+    },
+    "dOsBnNkAAAAJ:Tyk-4Ss8FVUC": {
+      "bib": {
+        "title": "HarmoDT: Harmony Multi-Task Decision Transformer for Offline Reinforcement Learning"
+      },
+      "num_citations": 34
+    },
+    "dOsBnNkAAAAJ:2osOgNQ5qMEC": {
+      "bib": {
+        "title": "Prompt-tuning decision transformer with preference ranking"
+      },
+      "num_citations": 32
+    },
+    "dOsBnNkAAAAJ:IjCSPb-OGe4C": {
+      "bib": {
+        "title": "Is Mamba Compatible with Trajectory Optimization in Offline Reinforcement Learning?"
+      },
+      "num_citations": 23
+    },
+    "dOsBnNkAAAAJ:ZeXyd9-uunAC": {
+      "bib": {
+        "title": "Tencent Hy4"
+      },
+      "num_citations": 18
+    },
+    "dOsBnNkAAAAJ:0EnyYjriUFMC": {
+      "bib": {
+        "title": "Combatting dimensional collapse in LLM pre-training data via submodular file selection"
+      },
+      "num_citations": 18
+    },
+    "dOsBnNkAAAAJ:UebtZRa9Y70C": {
+      "bib": {
+        "title": "Reconstruct the Pruned Model Without Retraining"
+      },
+      "num_citations": 10
+    },
+    "dOsBnNkAAAAJ:8k81kl-MbHgC": {
+      "bib": {
+        "title": "Tackling continual offline rl through selective weights activation on aligned spaces"
+      },
+      "num_citations": 9
+    },
+    "dOsBnNkAAAAJ:UeHWp8X0CEIC": {
+      "bib": {
+        "title": "Prompt Tuning with Diffusion for Few-Shot Pre-trained Policy Generalization"
+      },
+      "num_citations": 8
+    },
+    "dOsBnNkAAAAJ:u-x6o8ySG0sC": {
+      "bib": {
+        "title": "FastDARTSDet: Fast differentiable architecture joint search on backbone and FPN for object detection"
+      },
+      "num_citations": 7
+    },
+    "dOsBnNkAAAAJ:_kc_bZDykSQC": {
+      "bib": {
+        "title": "Rethinking Data Curation in LLM Training: Online Reweighting Offers Better Generalization than Offline Methods"
+      },
+      "num_citations": 7
+    },
+    "dOsBnNkAAAAJ:mVmsd5A6BfQC": {
+      "bib": {
+        "title": "UI-Mate: Advancing Open-Weight Foundation GUI Agents with In-Context Demonstrations"
+      },
+      "num_citations": 6
+    },
+    "dOsBnNkAAAAJ:Se3iqnhoufwC": {
+      "bib": {
+        "title": "Analytic Energy-Guided Policy Optimization for Offline Reinforcement Learning"
+      },
+      "num_citations": 6
+    },
+    "dOsBnNkAAAAJ:KlAtU1dfN6UC": {
+      "bib": {
+        "title": "Understanding the dynamics of forgetting and generalization in continual learning via the neural tangent kernel"
+      },
+      "num_citations": 5
+    },
+    "dOsBnNkAAAAJ:_FxGoFyzp5QC": {
+      "bib": {
+        "title": "Sewa: Selective weight average via probabilistic masking"
+      },
+      "num_citations": 5
+    },
+    "dOsBnNkAAAAJ:ufrVoPGSRksC": {
+      "bib": {
+        "title": "Continual task learning through adaptive policy self-composition"
+      },
+      "num_citations": 4
+    },
+    "dOsBnNkAAAAJ:roLk4NBRz8UC": {
+      "bib": {
+        "title": "Squeeze out tokens from sample for finer-grained data governance"
+      },
+      "num_citations": 3
+    },
+    "dOsBnNkAAAAJ:MXK_kJrjxJIC": {
+      "bib": {
+        "title": "Rethinking the Role of Dynamic Sparse Training for Scalable Deep Reinforcement Learning"
+      },
+      "num_citations": 3
+    },
+    "dOsBnNkAAAAJ:4DMP91E08xMC": {
+      "bib": {
+        "title": "HELP: HyperNode Expansion and Logical Path-Guided Evidence Localization for Accurate and Efficient GraphRAG"
+      },
+      "num_citations": 2
+    },
+    "dOsBnNkAAAAJ:kNdYIx-mwKoC": {
+      "bib": {
+        "title": "Why Self-Rewarding Works: Theoretical Guarantees for Iterative Alignment of Language Models"
+      },
+      "num_citations": 2
+    },
+    "dOsBnNkAAAAJ:qxL8FJ1GzNcC": {
+      "bib": {
+        "title": "Explainable anomaly detection and localization for ADHD in MRI using topological features"
+      },
+      "num_citations": 1
+    },
+    "dOsBnNkAAAAJ:QIV2ME_5wuYC": {
+      "bib": {
+        "title": "StableJudge: A Lightweight Adversarial Defense Framework for LLM-as-a-Judge"
+      },
+      "num_citations": 0
+    },
+    "dOsBnNkAAAAJ:9ZlFYXVOiuMC": {
+      "bib": {
+        "title": "Alignment-Guided Flow Transformer for Efficient Vision-Language-Action Policy Learning"
+      },
+      "num_citations": 0
+    },
+    "dOsBnNkAAAAJ:M3ejUd6NZC8C": {
+      "bib": {
+        "title": "Q-learning Penalized Transformer for Safe Offline Reinforcement Learning"
+      },
+      "num_citations": 0
+    },
+    "dOsBnNkAAAAJ:YOwf2qJgpHMC": {
+      "bib": {
+        "title": "The State of Reinforcement Finetuning for Transformer-based Agents"
+      },
+      "num_citations": 0
+    }
+  }
+}
