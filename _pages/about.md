@@ -27,6 +27,26 @@ redirect_from:
     text-decoration: underline;
   }
 
+  .visitor-map {
+    display: block;
+    max-width: 530px;
+    margin: 0 0 2rem;
+  }
+
+  .visitor-map__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+  }
+
+  .visitor-map__caption {
+    margin-top: 0.55rem;
+    color: #52606d;
+    font-size: 0.8rem;
+  }
+
   dl {
     margin-bottom: 60px; /* 调整这个值以获得合适的间距 */
     clear: both;
@@ -662,6 +682,21 @@ My current research interests focus on three key areas:
     <img src="../images/SJTU.png" alt="SJTU Logo" />
   </div>
 </div>
+
+# Visitor Map
+
+<figure class="visitor-map">
+  <a href="https://www.stats4u.net/live/9933321473">
+    <img class="visitor-map__image"
+         src="https://www.stats4u.net/c/9933321473-map_w.png?pal=ocean&amp;kopf=0&amp;zahlen=0"
+         width="300" height="155" decoding="async" fetchpriority="low" referrerpolicy="origin"
+         alt="World map of homepage visits by country and region. Open visitor statistics.">
+  </a>
+  <figcaption class="visitor-map__caption">
+    Blue areas show recorded visits by approximate IP location.
+    <a href="https://www.stats4u.net/en/privacy">Stats4U privacy policy</a>
+  </figcaption>
+</figure>
 
 <div id="footer">
 	<div id="footer-text"></div>
