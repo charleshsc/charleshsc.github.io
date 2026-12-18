@@ -27,6 +27,12 @@ redirect_from:
     text-decoration: underline;
   }
 
+  .scholar-metrics,
+  .show_paper_citations {
+    color: #52606d;
+    font-size: 0.85em;
+  }
+
   .visitor-map {
     display: block;
     max-width: 530px;
@@ -298,13 +304,6 @@ redirect_from:
   }
 </style>
 
-{% if site.google_scholar_stats_use_cdn %}
-{% assign gsDataBaseUrl = "https://cdn.jsdelivr.net/gh/" | append: site.repository | append: "@" %}
-{% else %}
-{% assign gsDataBaseUrl = "https://raw.githubusercontent.com/" | append: site.repository | append: "/" %}
-{% endif %}
-{% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
-
 <nav class="homepage-sections" aria-label="Homepage sections">
   {% for link in site.data.navigation.homepage %}
     <a href="{{ link.url }}" target="_self">{{ link.title }}</a>
@@ -380,6 +379,14 @@ My current research interests focus on three key areas:
 
 # 📝 Publications ([Full List](https://scholar.google.com/citations?user=dOsBnNkAAAAJ&hl=zh-CN&oi=ao))
 
+<p class="scholar-metrics">
+  <a href="{{ site.author.googlescholar }}">Google Scholar</a>
+  <span id="scholar-counts" hidden>
+    · <strong id="total_cit"></strong> citations
+    <span id="scholar-updated" hidden> · Updated <time></time></span>
+  </span>
+</p>
+
 <div style="text-align: left; margin: 20px 0; font-size: 1.5em; color: #666;">
 2027
 </div>
@@ -398,31 +405,31 @@ My current research interests focus on three key areas:
     <li>
       UI-Mate: Advancing Open-Weight Foundation GUI Agents with In-Context Demonstrations
       <br>Zihan Ding, Longxu Dou, Qi Gao, Xiangwu Guo, <b>Shengchao Hu</b>, Zilong Huang, Zihang Jiang, Lei Ke, Mengcheng Lan, Weixian Lei, Hanxuan Li, Honglin Li, Xiyun Li, Zaitang Li, Leowei Liang, Xin Luo, Haozhe Ma, Jiayi Mao, Zhoujie Pan, Can Qin, Tianyuan Qu, Weiqi Wang, Wenkai Wang, Yonglin Wang, Yuxin Wang, Chenxu Wu, Yingchen Yu, Chenyu Zhang, Yuhao Zheng<br>
-      [<a href="https://arxiv.org/pdf/2608.15930">Paper</a>][<a href="https://ui-mate.github.io/">Code</a>]
+      [<a href="https://arxiv.org/pdf/2608.15930">Paper</a>][<a href="https://ui-mate.github.io/">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:mVmsd5A6BfQC" hidden></span>
     </li>
     <li>
       Explainable anomaly detection and localization for ADHD in MRI using topological features
       <br>Peng Wang, Jiayi Duan, Yuqing Xing, Ruihang Xu, Anyuan Xu, Haodong Chen, <b>Shengchao Hu</b>, Tao Wang, Shuang Liu<br>
       <i>Pattern Recognition (<b>PR</b>), <b><font color="red">SCI I</font></b>, 2026</i><br>
-      [<a href="https://www.sciencedirect.com/science/article/abs/pii/S0031320326013129">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>]
+      [<a href="https://www.sciencedirect.com/science/article/abs/pii/S0031320326013129">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:qxL8FJ1GzNcC" hidden></span>
     </li>
     <li>
       The State of Reinforcement Finetuning for Transformer-based Generative Agents
       <br><b>Shengchao Hu</b>, Guozheng Ma, Shi Fu, Peng Wang, Li Shen, Ya Zhang, Dacheng Tao<br>
       <i>International Conference on Learning Representations (<b>ICLR</b>), <b><font color="red">CCF-A</font></b>, 2026</i><br>
-      [<a href="https://openreview.net/forum?id=Cbg9MR6dR7">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>]
+      [<a href="https://openreview.net/forum?id=Cbg9MR6dR7">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:YOwf2qJgpHMC" hidden></span>
     </li>
     <li>
       Rethinking Data Curation in LLM Training: Online Reweighting Offers Better Generalization than Offline Methods
       <br>Wanru Zhao, Yihong Chen, Wentao Ma, Yuzhi Tang, <b>Shengchao Hu</b>, Shell Xu Hu, Alex Iacob, Abhinav Mehrotra, Nicholas D Lane<br>
       <i>International Conference on Learning Representations (<b>ICLR</b>), <b><font color="red">CCF-A</font></b>, 2026</i><br>
-      [<a href="https://openreview.net/forum?id=UFwnsmFZ6R">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>]
+      [<a href="https://openreview.net/forum?id=UFwnsmFZ6R">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:_kc_bZDykSQC" hidden></span>
     </li>
     <li>
       Understanding the Dynamics of Forgetting and Generalization in Continual Learning via the Neural Tangent Kernel
       <br>Guodong Zheng, <b>Shengchao Hu</b>, Peng Wang, Quan Zheng, Li Shen<br>
       <i>International Conference on Learning Representations (<b>ICLR</b>), <b><font color="red">CCF-A</font></b>, 2026</i><br>
-      [<a href="https://openreview.net/forum?id=NE2yIxdo1w">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>]
+      [<a href="https://openreview.net/forum?id=NE2yIxdo1w">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:KlAtU1dfN6UC" hidden></span>
     </li>
     <li>
       Communication Learning in Multi-Agent Systems from Graph Modeling Perspective
@@ -439,43 +446,43 @@ My current research interests focus on three key areas:
       Analytic Energy-Guided Policy Optimization for Offline Reinforcement Learning
       <br>Jifeng Hu, Sili Huang, Zhejian Yang, <b>Shengchao Hu</b>, Li Shen, Hechang Chen, Lichao Sun, Yi Chang, Dacheng Tao<br>
       <i>Neural Information Processing Systems (<b>NeurIPS</b>), <b><font color="red">CCF-A</font></b>, 2025</i><br>
-      [<a href="https://arxiv.org/abs/2505.01822">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>]
+      [<a href="https://arxiv.org/abs/2505.01822">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:Se3iqnhoufwC" hidden></span>
     </li>
     <li>
       Tackling Continual Offline RL through Selective Weights Activation on Aligned Spaces
       <br>Jifeng Hu, Sili Huang, Li Shen, Zhejian Yang, <b>Shengchao Hu</b>, Shisong Tang, Hechang Chen, Lichao Sun, Yi Chang, Dacheng Tao<br>
       <i>Neural Information Processing Systems (<b>NeurIPS</b>), <b><font color="red">CCF-A</font></b>, 2025</i><br>
-      [<a href="https://arxiv.org/abs/2410.15698">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>]
+      [<a href="https://arxiv.org/abs/2410.15698">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:8k81kl-MbHgC" hidden></span>
     </li>
     <li>
       Prompt-tuning Decision Transformer with Preference Ranking
       <br><b>Shengchao Hu</b>, Li Shen, Ya Zhang, Dacheng Tao<br>
       <i>Science China Information Sciences (<b>SCIS</b>), <b><font color="red">CCF-A</font></b>, 2025</i><br>
-      [<a href="https://arxiv.org/abs/2305.09648">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>]
+      [<a href="https://arxiv.org/abs/2305.09648">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:2osOgNQ5qMEC" hidden></span>
     </li>
     <li>
       Reconstruct the Pruned Model without Any Retraining
       <br>Pingjie Wang, Ziqing Fan, <b>Shengchao Hu</b>, Zhe Chen, Yanfeng Wang, Yu Wang,<br>
       <i>IEEE Journal of Selected Topics in Signal Processing (<b>J-STSP</b>), <b><font color="#4169e1">SCI 2</font></b>, 2025</i><br>
-      [<a href="https://arxiv.org/abs/2407.13331">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>]
+      [<a href="https://arxiv.org/abs/2407.13331">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:UebtZRa9Y70C" hidden></span>
    </li>
     <li>
       Graph decision transformer for offline reinforcement learning
       <br><b>Shengchao Hu</b>, Li Shen, Ya Zhang, Dacheng Tao,<br>
       <i>Science China Information Sciences (<b>SCIS</b>), <b><font color="red">CCF-A</font></b>, 2025</i><br>
-      [<a href="https://link.springer.com/article/10.1007/s11432-024-4353-9">Paper</a>][<a href="https://github.com/charleshsc/Graph-DT">Code</a>]
+      [<a href="https://link.springer.com/article/10.1007/s11432-024-4353-9">Paper</a>][<a href="https://github.com/charleshsc/Graph-DT">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:hqOjcs7Dif8C" hidden></span>
    </li>
     <li>
       Combatting Dimensional Collapse in LLM Pre-Training Data via Diversified File Selection
       <br>Ziqing Fan, Siyuan Du, <b>Shengchao Hu</b>, Pingjie Wang, Li Shen, Ya Zhang, Dacheng Tao, Yanfeng Wang,<br>
       <i>International Conference on Learning Representations (<b>ICLR</b>), <b><font color="red">CCF-A, Oral</font></b>, 2025</i><br>
-      [<a href="https://arxiv.org/abs/2504.20644">Paper</a>][<a href="https://github.com/MediaBrain-SJTU/DiSF">Code</a>]
+      [<a href="https://arxiv.org/abs/2504.20644">Paper</a>][<a href="https://github.com/MediaBrain-SJTU/DiSF">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:0EnyYjriUFMC" hidden></span>
    </li>
    <li>
       Prompt Tuning with Diffusion for Few-Shot Pre-trained Policy Generalization
       <br><b>Shengchao Hu</b>, Wanru Zhao, Weixiong Lin, Li Shen, Ya Zhang, Dacheng Tao,<br>
       <i>International Conference on Autonomous Agents and Multiagent Systems (<b>AAMAS</b>), <b><font color="#4169e1">CCF-B</font></b>, 2025</i><br>
-      [<a href="https://arxiv.org/pdf/2411.01168">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>]
+      [<a href="https://arxiv.org/pdf/2411.01168">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:UeHWp8X0CEIC" hidden></span>
    </li>
 </ul>
 <div style="text-align: left; margin: 20px 0; font-size: 1.5em; color: #666;">
@@ -486,37 +493,37 @@ My current research interests focus on three key areas:
       On Transforming Reinforcement Learning by Transformer: The Development Trajectory
       <br><b>Shengchao Hu</b>, Li Shen, Ya Zhang, Yixin Chen, Dacheng Tao,<br>
       <i>IEEE Transactions on Pattern Analysis and Machine Intelligence (<b>TPAMI</b>), <b><font color="red">CCF-A</font></b>, 2024</i><br>
-      [<a href="https://ieeexplore.ieee.org/abstract/document/10546317">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>]
+      [<a href="https://ieeexplore.ieee.org/abstract/document/10546317">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:d1gkVwhDpl0C" hidden></span>
     </li>
     <li>
       Is Mamba Compatible with Trajectory Optimization in Offline Reinforcement Learning?
       <br>Yang Dai, Oubo Ma, Longfei Zhang, Xingxing Liang, <b>Shengchao Hu</b>, Mengzhu Wang, Shouling Ji, Jincai Huang, Li Shen,<br>
       <i>Neural Information Processing Systems (<b>NeurIPS</b>), <b><font color="red">CCF-A</font></b>, 2024</i><br>
-      [<a href="https://arxiv.org/abs/2405.12094">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>]
+      [<a href="https://arxiv.org/abs/2405.12094">Paper</a>][<a href="https://charleshsc.github.io/">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:IjCSPb-OGe4C" hidden></span>
     </li>
     <li>
       Locally Estimated Global Perturbations is Better than Local Perturbations for Federated Sharpness-aware Minimization
       <br>Ziqing Fan, <b>Shengchao Hu</b>, Jiangchao Yao, Gang Niu, Ya Zhang, Masashi Sugiyama, Yanfeng Wang,<br>
       <i>International Conference on Machine Learning (<b>ICML</b>), <b><font color="red">CCF-A, Spotlight</font></b>, 2024</i><br>
-      [<a href="https://arxiv.org/abs/2405.18890">Paper</a>][<a href="https://github.com/MediaBrain-SJTU/FedLESAM">Code</a>]
+      [<a href="https://arxiv.org/abs/2405.18890">Paper</a>][<a href="https://github.com/MediaBrain-SJTU/FedLESAM">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:Y0pCki6q_DkC" hidden></span>
     </li>
     <li>
       HarmoDT: Harmony Multi-Task Decision Transformer for Offline Reinforcement Learning
       <br><b>Shengchao Hu</b>, Ziqing Fan, Li Shen, Ya Zhang, Yanfeng Wang, Dacheng Tao,<br>
       <i>International Conference on Machine Learning (<b>ICML</b>), <b><font color="red">CCF-A</font></b>, 2024</i><br>
-      [<a href="https://arxiv.org/abs/2405.18080">Paper</a>][<a href="https://github.com/charleshsc/HarmoDT">Code</a>]
+      [<a href="https://arxiv.org/abs/2405.18080">Paper</a>][<a href="https://github.com/charleshsc/HarmoDT">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:Tyk-4Ss8FVUC" hidden></span>
     </li>
     <li>
       Q-value Regularized Transformer for Offline Reinforcement Learning
       <br><b>Shengchao Hu</b>, Ziqing Fan, Chaoqin Huang, Li Shen, Ya Zhang, Yanfeng Wang, Dacheng Tao,<br>
       <i>International Conference on Machine Learning (<b>ICML</b>), <b><font color="red">CCF-A</font></b>, 2024</i><br>
-      [<a href="https://arxiv.org/abs/2405.17098">Paper</a>][<a href="https://github.com/charleshsc/QT">Code</a>]
+      [<a href="https://arxiv.org/abs/2405.17098">Paper</a>][<a href="https://github.com/charleshsc/QT">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:zYLM7Y9cAGgC" hidden></span>
     </li>
     <li>
       Learning Multi-Agent Communication from Graph Modeling Perspective
       <br><b>Shengchao Hu</b>, Li Shen, Ya Zhang, Dacheng Tao,<br>
       <i>International Conference on Learning Representations (<b>ICLR</b>), <b><font color="red">CCF-A</font></b>, 2024</i><br>
-      [<a href="https://arxiv.org/abs/2405.08550">Paper</a>][<a href="https://github.com/charleshsc/CommFormer">Code</a>]
+      [<a href="https://arxiv.org/abs/2405.08550">Paper</a>][<a href="https://github.com/charleshsc/CommFormer">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:qjMakFHDy7sC" hidden></span>
     </li>
 </ul>
 <div style="text-align: left; margin: 20px 0; font-size: 1.5em; color: #666;">
@@ -527,7 +534,7 @@ My current research interests focus on three key areas:
       St-p3: End-to-end vision-based autonomous driving via spatial-temporal feature learning
       <br><b>Shengchao Hu</b>, Li Chen, Penghao Wu, Hongyang Li, Junchi Yan, Dacheng Tao,<br>
       <i>European Conference on Computer Vision (<b>ECCV</b>), <b><font color="#4169e1">CCF-B</font></b>, 2022</i><br>
-      [<a href="https://arxiv.org/abs/2207.07601">Paper</a>][<a href="https://github.com/OpenDriveLab/ST-P3">Code</a>]
+      [<a href="https://arxiv.org/abs/2207.07601">Paper</a>][<a href="https://github.com/OpenDriveLab/ST-P3">Code</a>] <span class="show_paper_citations" data-paper-id="dOsBnNkAAAAJ:u5HHmVD_uO8C" hidden></span>
    </li>
 </ul>
 

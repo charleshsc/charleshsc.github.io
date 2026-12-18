@@ -1,19 +1,55 @@
+{% if page.url == '/' %}
 <script>
-    $(document).ready(function () {
-        {% if site.google_scholar_stats_use_cdn %}
-        var gsDataBaseUrl = 'https://cdn.jsdelivr.net/gh/{{ site.repository }}@'
-        {% else %}
-        var gsDataBaseUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/'
-        {% endif %}
-        $.getJSON(gsDataBaseUrl + "google-scholar-stats/gs_data.json", function (data) {
-            var totalCitation = data['citedby']
-            document.getElementById('total_cit').innerHTML = totalCitation;
-            var citationEles = document.getElementsByClassName('show_paper_citations')
-            Array.prototype.forEach.call(citationEles, element => {
-                var paperId = element.getAttribute('data')
-                var numCitations = data['publications'][paperId]['num_citations']
-                element.innerHTML = '| Citations: ' + numCitations;
-            });
-        });
-    })
+    (async () => {
+        const totals = document.getElementById('scholar-counts');
+        if (!totals) return;
+
+        const repository = {{ site.repository | jsonify }};
+        const snapshot = 'google-scholar-stats/gs_data.json';
+        const sources = [
+            ...( {{ site.google_scholar_stats_use_cdn | jsonify }} ? [
+                'https://cdn.jsdelivr.net/gh/' + repository + '@' + snapshot,
+            ] : []),
+            'https://raw.githubusercontent.com/' + repository + '/' + snapshot,
+        ];
+        const format = new Intl.NumberFormat('en');
+        const validCount = count => Number.isSafeInteger(count) && count >= 0;
+
+        for (const source of sources) {
+            const request = new AbortController();
+            const timeout = setTimeout(() => request.abort(), 5000);
+            try {
+                const response = await fetch(source, { signal: request.signal });
+                if (!response.ok) continue;
+                const data = await response.json();
+                if (!validCount(data.citedby)) continue;
+
+                document.getElementById('total_cit').textContent = format.format(data.citedby);
+                const updated = document.getElementById('scholar-updated');
+                if (typeof data.updated === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(data.updated)) {
+                    const date = data.updated.slice(0, 10);
+                    const time = updated.querySelector('time');
+                    time.dateTime = date;
+                    time.textContent = date;
+                    updated.hidden = false;
+                }
+
+                for (const label of document.querySelectorAll('.show_paper_citations')) {
+                    const paperId = label.dataset.paperId || label.getAttribute('data');
+                    const count = data.publications?.[paperId]?.num_citations;
+                    if (validCount(count)) {
+                        label.textContent = ' · Cited by ' + format.format(count);
+                        label.hidden = false;
+                    }
+                }
+                totals.hidden = false;
+                return;
+            } catch {
+                // Try the next snapshot host. The profile link stays visible if both fail.
+            } finally {
+                clearTimeout(timeout);
+            }
+        }
+    })();
 </script>
+{% endif %}
