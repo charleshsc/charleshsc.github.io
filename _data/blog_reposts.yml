@@ -41,3 +41,11 @@
   added_order: 8
   cover: /images/blog/terminal-bench-science.webp
   description: "Terminal-Bench Science 逐题分析，拆解科研任务的设计与关键领域知识，并对照专家参考解和模型运行轨迹。"
+
+- title: "当大模型强化学习走向规模化，Batch Size Scaling 有什么不一样？"
+  url: "https://hunyuan.tencent.com/research/100116?langVersion=zh"
+  author: "腾讯混元 · RL Team"
+  added_order: 12
+  published_date: 2026-09-22
+  cover: /images/blog/hunyuan-batch-size-scaling.webp
+  description: "结合 GRPO 和 PPO 实验，分析增大 batch 时如何权衡样本效率与系统吞吐量，以及怎样调整学习率来缩短达到同一验证目标的训练时间。"
