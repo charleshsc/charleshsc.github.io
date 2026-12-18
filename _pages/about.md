@@ -686,12 +686,10 @@ My current research interests focus on three key areas:
 # Visitor Map
 
 <figure class="visitor-map">
-  <a href="https://www.stats4u.net/live/9933321473">
-    <img class="visitor-map__image"
-         src="https://www.stats4u.net/c/9933321473-map_w.png?pal=ocean&amp;kopf=0&amp;zahlen=0"
-         width="300" height="155" decoding="async" fetchpriority="low" referrerpolicy="origin"
-         alt="World map of homepage visits by country and region. Open visitor statistics.">
-  </a>
+  <img class="visitor-map__image"
+       src="https://www.stats4u.net/c/9933321473-map_w.png?pal=ocean&amp;kopf=0&amp;zahlen=0"
+       width="300" height="155" decoding="async" fetchpriority="low" referrerpolicy="origin"
+       alt="World map of homepage visits by country and region.">
   <figcaption class="visitor-map__caption">
     Blue areas show recorded visits by approximate IP location.
     <a href="https://www.stats4u.net/en/privacy">Stats4U privacy policy</a>
