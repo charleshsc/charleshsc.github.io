@@ -1,18 +1,18 @@
 {
-  "citedby": 1540,
-  "updated": "2026-12-18T07:37:49+00:00",
+  "citedby": 1550,
+  "updated": "2026-12-20T14:33:52+00:00",
   "publications": {
     "dOsBnNkAAAAJ:u5HHmVD_uO8C": {
       "bib": {
         "title": "St-p3: End-to-end vision-based autonomous driving via spatial-temporal feature learning"
       },
-      "num_citations": 773
+      "num_citations": 780
     },
     "dOsBnNkAAAAJ:d1gkVwhDpl0C": {
       "bib": {
         "title": "On transforming reinforcement learning with transformers: The development trajectory"
       },
-      "num_citations": 166
+      "num_citations": 167
     },
     "dOsBnNkAAAAJ:qjMakFHDy7sC": {
       "bib": {
@@ -62,15 +62,15 @@
       },
       "num_citations": 23
     },
-    "dOsBnNkAAAAJ:ZeXyd9-uunAC": {
-      "bib": {
-        "title": "Tencent Hy4"
-      },
-      "num_citations": 18
-    },
     "dOsBnNkAAAAJ:0EnyYjriUFMC": {
       "bib": {
         "title": "Combatting dimensional collapse in LLM pre-training data via submodular file selection"
+      },
+      "num_citations": 19
+    },
+    "dOsBnNkAAAAJ:ZeXyd9-uunAC": {
+      "bib": {
+        "title": "Tencent Hy4"
       },
       "num_citations": 18
     },
@@ -92,6 +92,12 @@
       },
       "num_citations": 8
     },
+    "dOsBnNkAAAAJ:mVmsd5A6BfQC": {
+      "bib": {
+        "title": "UI-Mate: Advancing Open-Weight Foundation GUI Agents with In-Context Demonstrations"
+      },
+      "num_citations": 7
+    },
     "dOsBnNkAAAAJ:u-x6o8ySG0sC": {
       "bib": {
         "title": "FastDARTSDet: Fast differentiable architecture joint search on backbone and FPN for object detection"
@@ -103,12 +109,6 @@
         "title": "Rethinking Data Curation in LLM Training: Online Reweighting Offers Better Generalization than Offline Methods"
       },
       "num_citations": 7
-    },
-    "dOsBnNkAAAAJ:mVmsd5A6BfQC": {
-      "bib": {
-        "title": "UI-Mate: Advancing Open-Weight Foundation GUI Agents with In-Context Demonstrations"
-      },
-      "num_citations": 6
     },
     "dOsBnNkAAAAJ:Se3iqnhoufwC": {
       "bib": {
