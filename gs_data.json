@@ -1,12 +1,12 @@
 {
-  "citedby": 1550,
-  "updated": "2026-12-20T14:33:52+00:00",
+  "citedby": 1555,
+  "updated": "2026-12-22T15:53:25+00:00",
   "publications": {
     "dOsBnNkAAAAJ:u5HHmVD_uO8C": {
       "bib": {
         "title": "St-p3: End-to-end vision-based autonomous driving via spatial-temporal feature learning"
       },
-      "num_citations": 780
+      "num_citations": 783
     },
     "dOsBnNkAAAAJ:d1gkVwhDpl0C": {
       "bib": {
@@ -36,7 +36,7 @@
       "bib": {
         "title": "Redsearcher: A scalable and cost-efficient framework for long-horizon search agents"
       },
-      "num_citations": 59
+      "num_citations": 60
     },
     "dOsBnNkAAAAJ:hqOjcs7Dif8C": {
       "bib": {
@@ -62,17 +62,17 @@
       },
       "num_citations": 23
     },
+    "dOsBnNkAAAAJ:ZeXyd9-uunAC": {
+      "bib": {
+        "title": "Tencent Hy4"
+      },
+      "num_citations": 19
+    },
     "dOsBnNkAAAAJ:0EnyYjriUFMC": {
       "bib": {
         "title": "Combatting dimensional collapse in LLM pre-training data via submodular file selection"
       },
       "num_citations": 19
-    },
-    "dOsBnNkAAAAJ:ZeXyd9-uunAC": {
-      "bib": {
-        "title": "Tencent Hy4"
-      },
-      "num_citations": 18
     },
     "dOsBnNkAAAAJ:UebtZRa9Y70C": {
       "bib": {
