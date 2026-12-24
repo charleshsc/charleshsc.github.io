@@ -40,12 +40,7 @@ a:hover,summary:hover{color:var(--rust)}
 h1{font-size:clamp(1.85rem,4vw,3.36rem);margin:13px 0 21px}
 .hero p{max-width:39em;font-size:1.06rem}
 
-.layout{display:grid;grid-template-columns:182px minmax(0,824px);gap:clamp(38px,6.7vw,98px);align-items:start}
-.toc{position:sticky;top:20px;margin:42px 0 0;font-size:.85rem;max-height:calc(100vh - 40px);overflow:auto}
-.toc b{display:block;margin:17px 0 5px 12px;color:var(--ink);font-size:.81rem}.toc b:first-child{margin-top:0}
-.toc a{display:block;border-left:2px solid var(--rule);padding:5px 10px;text-decoration:none;color:var(--muted)}
-.toc a[aria-current],.toc a:hover{background:var(--tint);border-color:var(--teal);color:var(--teal)}
-article{min-width:0}
+article{max-width:760px;margin-inline:auto}
 section{padding:42px 0 37px;border-bottom:1px solid var(--rule)}
 h2{font-size:clamp(1.56rem,2.8vw,2.08rem);margin:5px 0 18px}
 h3{font-size:1.14rem;margin:26px 0 7px;line-height:1.55}
@@ -112,13 +107,13 @@ footer{padding:24px 0 48px;display:flex;justify-content:space-between;font-size:
 .grades input{cursor:text;color:var(--ink);font:1rem var(--mono);padding:7px 5px;border:1px solid #91ac9f;border-radius:3px;background:var(--paper)}
 #repair table:not(.scores) td:first-child,#merge table:not(.scores) td:first-child{width:21%}
 @media(max-width:920px){
-.shell{width:min(92%,790px)}.layout{display:block}.toc{position:static;max-height:none;display:flex;gap:4px 16px;flex-wrap:wrap;margin:18px 0 0}.toc b{display:none}.toc a{border:0;padding:3px 0}.hero{grid-template-columns:1.3fr 1fr}.hero p{font-size:1rem}
+.shell{width:min(92%,790px)}.hero{grid-template-columns:1.3fr 1fr}.hero p{font-size:1rem}
 }
 @media(max-width:700px){
 .shell{width:calc(100% - 36px)}.mast{font-size:.88rem}.mast nav{font-size:.81rem}.mast nav a:last-child{display:none}
 .hero{display:block;padding-bottom:16px}.hero p{font-size:.98rem}
 h1{font-size:clamp(1.66rem,7.25vw,2.42rem);margin:10px 0 14px}
-section{padding:30px 0}.toc{font-size:.79rem;gap:3px 14px}
+section{padding:30px 0}
 .controls,.pair{grid-template-columns:1fr;gap:9px}.lab{padding:16px 13px}td,th{padding:8px 6px}table{font-size:.84rem}td:first-child{min-width:5.5em}
 .equations{padding:2px 6px}pre{padding:14px}.eq{font-size:1.02rem}.timeline li{padding-left:16px}
 }
@@ -128,15 +123,11 @@ section{padding:30px 0}.toc{font-size:.79rem;gap:3px 14px}
 #merge .scores td:first-child,#mixture .scores td:first-child{min-width:4.3em}
 #repair .grades{grid-template-columns:1fr 1fr}
 }
-@media(max-width:420px){
-.toc{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}.toc a{padding-left:4px}
-}
 @media(max-width:365px){
 .eq{font-size:.94rem}td,th{padding:8px 4px}table{font-size:.8rem}
 }
-@media print{.toc,.mast nav,.actions,input,footer{display:none}.layout{display:block}.shell{width:100%}section{padding:20px 0}.eq,pre,.scroll{overflow:visible}pre{white-space:pre-wrap;color:#111}.lab,table,.eq{break-inside:avoid}details>*{display:block}}
+@media print{.mast nav,.actions,input,footer{display:none}.shell{width:100%}section{padding:20px 0}.eq,pre,.scroll{overflow:visible}pre{white-space:pre-wrap;color:#111}.lab,table,.eq{break-inside:avoid}details>*{display:block}}
 
-.jump{display:none}
 .route{margin:0 2% 0 6%;font-size:.96rem}
 .route a{display:grid;grid-template-columns:5.7em 1fr auto;gap:12px;align-items:center;text-decoration:none;color:var(--ink);border-top:1px solid var(--rule);padding:15px 0}
 .route a:last-child{border-bottom:1px solid var(--rule)}
@@ -151,8 +142,95 @@ section{padding:30px 0}.toc{font-size:.79rem;gap:3px 14px}
 .part{font-weight:600;letter-spacing:.08em;color:var(--teal);font-size:.88rem;margin-bottom:8px}
 h3[id],div[id]{scroll-margin-top:10px}
 @media(max-width:920px){.route{margin:0}.route a{font-size:.88rem;gap:5px;grid-template-columns:4.6em 1fr auto}.route strong{font-size:1rem}}
-@media(max-width:700px){.route{margin-top:19px}.route a{padding:7px 0;grid-template-columns:5.5em 1fr auto}.route small{display:none}.jump{display:block;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid var(--rule);background:transparent;padding:10px 0}.toc{display:none}.jump[aria-expanded="true"]+.toc{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}.hero{border:0;padding-bottom:0}.route a:last-child{border-bottom-color:var(--ink)}}
+@media(max-width:700px){.route{margin-top:19px}.route a{padding:7px 0;grid-template-columns:5.5em 1fr auto}.route small{display:none}.hero{border:0;padding-bottom:0}.route a:last-child{border-bottom-color:var(--ink)}}
 @media print{.route{display:none}}
+/* Reading flow and worked examples */
+.hero{padding-block:clamp(25px,4vw,52px)}
+.hero p{max-width:35em}
+.route a{grid-template-columns:4em 1fr auto}
+.route b,.part{font-variant-numeric:tabular-nums}
+
+article p{line-height:1.93}
+.part{margin-bottom:10px;font-size:.87rem}
+.part:before{content:"";display:inline-block;width:23px;height:2px;background:currentColor;vertical-align:middle;margin-right:9px}
+h2{margin-bottom:21px}
+article h3{margin-top:32px}
+article p strong{color:#144f46}
+article p+p{margin-top:14px}
+article table{margin:16px 0}
+.scroll table,.lab table{margin:0}
+article details{background:#f2f5ef;border:0;padding:11px 17px;margin:14px 0;font-size:.94rem}
+article details+details{margin-top:-10px}
+article details[open]{background:transparent;box-shadow:inset 0 0 0 1px var(--rule);margin-bottom:18px}
+article details details{padding:10px}
+article details[open]>summary{padding-bottom:8px;border-bottom:1px solid var(--rule)}
+article details:not([open])>summary{margin:0}
+summary{line-height:1.65;font-size:.92rem}
+.appendix{padding:12px 0;border-bottom:1px solid var(--rule)}
+.appendix>details>summary{font-size:1.08rem}
+.appendix>details>summary span{font-size:.8rem;display:block;color:var(--muted);margin:0 0 4px}
+.appendix>details>summary{list-style:none;position:relative;padding-right:28px}
+.appendix>details>summary::-webkit-details-marker{display:none}
+.appendix>details>summary:after{position:absolute;content:'＋';right:0;top:8px}
+.appendix>details[open]>summary:after{content:'−'}
+.paths,.causal,.grid-example{border-block:1px solid var(--rule);padding:19px 0 14px;margin:24px auto}
+.paths>div{display:grid;grid-template-columns:1fr 1.15fr .32fr 1.45fr .32fr 1.4fr;align-items:center;gap:4px;text-align:center;font-size:.93rem}
+.paths>div+div{margin-top:9px}
+.paths b,.causal div>span:first-child{text-align:left}
+.paths span,.paths strong{padding:10px 2px;background:#eeefe9}
+.paths i{color:var(--muted)}
+.paths strong{background:var(--sand);color:var(--rust)}
+.paths>div+div strong{background:var(--tint);color:var(--teal)}
+.causal>div{display:grid;grid-template-columns:1fr .72fr 1fr 1.2fr 1.5fr;text-align:center;font-family:Georgia,var(--serif);font-size:1.12rem}
+.causal span,.causal b{padding:6px 2px}
+.causal>div:first-child{background:var(--tint);color:var(--teal)}
+.causal>div>span:first-child{font:.88rem/1.9 -apple-system,sans-serif;padding-left:9px}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.twins table{table-layout:fixed;border-collapse:separate;border-spacing:3px;margin:0}
+.twins caption{text-align:left;font-weight:600;padding:0 0 8px 3px}
+.twins td,.twins th{border:0;text-align:center;padding:7px 0;font-size:.88rem;background:transparent;vertical-align:middle}
+.twins th:first-child{width:26%;text-align:left}
+.twins th{color:var(--muted);font-size:.8rem;font-weight:500}
+.twins .blank{color:#808c86;background:#eeefe9}
+.twins .known{color:#135244;background:#dcece3}
+.twins .pick{color:#fff;background:var(--teal);font-weight:600}
+.routes{table-layout:fixed}
+.routes :is(td,th):first-child{width:23%}
+.routes :is(td,th):nth-child(2){width:31%}
+.routes td,.routes th{overflow-wrap:anywhere}
+#sources .refs{overflow-wrap:anywhere}
+@media(max-width:920px){.route a{grid-template-columns:3.4em 1fr auto}}
+@media(max-width:700px){
+.hero{padding-bottom:0}
+article details{padding:10px 11px}
+article details details{padding:7px}
+.paths>div{font-size:.83rem;grid-template-columns:1fr .28fr 1.3fr .28fr 1.25fr;gap:2px}
+.paths b{grid-column:1/-1;font-size:.78rem;color:var(--muted)}
+.causal>div{font-size:.94rem}
+.causal>div>span:first-child{font-size:.72rem;padding-left:3px}
+.twins{gap:3%}
+.twins th:first-child{width:28%;min-width:0}
+.twins th,.twins td{font-size:.73rem;min-width:0}
+.twins table{border-spacing:2px}
+.twins caption{font-size:.79rem}
+.routes :is(td,th):first-child{width:25%;min-width:0}
+.routes td,.routes th{padding:8px 4px}
+article h3{font-size:1.06rem}
+article .lab h3{margin-top:0}
+}
+@media(max-width:460px){
+.twins{grid-template-columns:1fr;gap:14px}
+.twins th,.twins td{font-size:.82rem;padding:4px 1px}
+.twins caption{font-size:.88rem;padding-bottom:2px}
+}
+@media print{article details{background:none;box-shadow:none}}
+@media(max-width:365px){
+ article details{padding-inline:7px}
+ article details .eq{font-size:.86rem}
+ article details .scores{font-size:.75rem}
+ article details .scores td,article details .scores th{padding-inline:3px}
+}
+@media(min-width:701px){.routes td:first-child .cite{display:inline-block}}
 
 </style>
 </head>
@@ -165,48 +243,33 @@ h3[id],div[id]{scroll-margin-top:10px}
 <div><div class="kicker">POST-TRAINING　/　2026.12.15</div>
 
 <h1>从教师示范到 OPD，<br>再到多教师合板</h1>
-<p>把大模型的解题过程录下来，让小模型跟着学，是知识蒸馏最直观的做法。可一旦学生走了老师从没走过的错路，下一步该跟谁学？</p>
+
+<p>让大模型先写好答案，小模型就能照着学。可一旦小模型自己写错了第一步，谁来教它第二步？</p>
+<p><strong>OPD 让学生自己生成回答，教师沿着这份回答逐步给出反馈。</strong> 把教师换成各领域的专家，同一套方法就能用来合板。</p>
 </div>
 <nav class="route" aria-label="全文主线">
-<a href="#prefix"><b>Ⅰ　KD</b><div><strong>老师先做，学生跟着学</strong><small>教师轨迹与正向 KL</small></div><span>↓</span></a>
-<a href="#signal"><b>Ⅱ　OPD</b><div><strong>学生自己做，老师逐步教</strong><small>学生前缀与反向 KL</small></div><span>↓</span></a>
-<a href="#integration"><b>Ⅲ　MOPD</b><div><strong>多位老师，共同教一个学生</strong><small>分域训练、能力合板与验收</small></div><span>↓</span></a>
+<a href="#prefix"><b>01</b><div><strong>谁来写答案？</strong><small>教师示范与学生采样</small></div><span>↓</span></a>
+<a href="#signal"><b>02–04</b><div><strong>老师怎么教？</strong><small>逐步打分、KL 方向与策略梯度</small></div><span>↓</span></a>
+<a href="#integration"><b>05–07</b><div><strong>多位老师如何合板？</strong><small>模型实践、合板训练与掉分排查</small></div><span>↓</span></a>
 </nav>
 </header>
-<div class="layout">
-<button class="jump" id="jump" type="button" aria-expanded="false" aria-controls="chapters">展开详细目录　＋</button>
-<nav class="toc" id="chapters" aria-label="文章目录">
-<b>Ⅰ　教师示范</b>
-<a href="#prefix">从大模型到小模型</a>
-<a href="#imitation">示范为什么不够</a>
-<b>Ⅱ　学生自己采样</b>
-<a href="#signal">谁写下前缀</a>
-<a href="#direction">为什么用反向 KL</a>
-<a href="#kl-comparison">正向与反向 KL 对照</a>
-<a href="#variants">OPD+ 修正了什么</a>
-<a href="#trajectory">从一步到整条轨迹</a>
-<a href="#kl-trajectory">附录 · KL 与轨迹来源</a>
-<b>Ⅲ　多教师合板</b>
-<a href="#integration">从一位老师到多位</a>
-<a href="#merge">合行为还是合权重</a>
-<a href="#practice">挑老师与做路由</a>
-<a href="#scale">大规模打分与更新</a>
-<a href="#mixture">长短任务怎样分配</a>
-<a href="#reward-refresh">多步更新与奖励刷新</a>
-<a href="#release">验收与能力恢复率</a>
-<a href="#repair">合板掉分怎么查</a>
-<a href="#sources">参考资料</a>
-</nav>
 <article>
 <section id="prefix">
-<div class="part">Ⅰ　教师示范</div>
-<h2>先让大模型做一遍，能教会小模型什么？</h2>
-<p>在大模型后训练里，知识蒸馏（Knowledge Distillation，KD）是一种常见的能力迁移方法。比如要给手机做一个能操作聊天软件的小助手，我们可以让一个强大的教师模型演示操作，再用这些演示训练小模型。用户每次发消息时，只需要运行这个学生。</p>
-<p>先请老师完成一个任务。<strong>把「明早十点开会」发到项目群，别发到同名的归档群。</strong></p>
-<p>老师搜索群名，读出两个结果，核对群 ID，最后发送。模型从收到指令到任务结束走过的这段过程，就是一条轨迹。让它实际走一遍，训练里常叫一次 rollout。</p>
-<p>可以让老师多做几遍，用环境检查消息有没有发对、有没有重复发送，筛出一批可靠的演示。接下来即使关掉老师，学生也能拿着这些轨迹反复训练。这就是离线示范学习的好处。2016 年，Kim 和 Rush 就用类似的方式做序列级蒸馏，让教师先译出完整的句子，再拿译文训练学生。<a class="cite" href="#r4">[4]</a></p>
-<h3>一条示范，怎样变成损失函数？</h3>
-<p>把题目写成 x，教师的示范写成 y*。训练时把示范前半段放在学生面前，让它预测下一个 token，也就是模型一次生成的文本单位。看到「搜索群名」和搜索结果，学生就学着接上老师的下一步「核对 ID」。每一步都用示范里的历史，这种训练方式叫 teacher forcing。</p>
+<div class="part">01　从离线蒸馏到 OPD</div>
+<h2>同一道题，谁来写答案？</h2>
+<p>在大模型后训练中，把大模型的能力教给小模型，常用的办法是知识蒸馏（Knowledge Distillation，KD）。比如我们想训练一个手机助手，让它把「明早十点开会」发到项目群。搜索结果里还有一个同名的归档群。</p>
+<p>先让大模型做示范。它搜索群名，核对群 ID，进对群，发消息。把这串操作记录下来，就得到了一条<strong>轨迹</strong>。学生在这条轨迹上练习预测老师的下一步，这就是用示范做监督微调（SFT）。2016 年，Kim 和 Rush 已经用这类方法把大模型的翻译能力教给小模型。<a class="cite" href="#r4">[4]</a></p>
+<p id="imitation">现在让学生独立操作一次。它也搜到了两个群，却点进了归档群。此刻最该学的动作是「返回」。老师每次都选对了，示范里恰好没有这一步。</p>
+<figure class="paths">
+<div><b>离线蒸馏</b><span>教师搜索</span><i>→</i><span>进入项目群</span><i>→</i><strong>学生学发送</strong></div>
+<div><b>OPD</b><span>学生搜索</span><i>→</i><span>误入归档群</span><i>→</i><strong>教师教返回</strong></div>
+<figcaption>两种训练都由老师提供监督。换了生成轨迹的人，训练中需要回答的问题就变了。</figcaption>
+</figure>
+<p>训练时总能看到正确的上文，推理时却得接着自己的错误往下走，这种差异叫<strong>暴露偏差</strong>。给正确示范补再多备选动作，也不一定能覆盖「已经进错群」的处境。</p>
+<p>在线策略蒸馏（On-Policy Distillation，OPD）让当前学生先做一遍，这个生成过程叫 <em>rollout</em>。然后把学生实际走过的每一步交给教师评价。下一轮学生学会了返回，老师就有机会指导它怎样重新选群。这就是 <em>on-policy</em> 在这里的含义。</p>
+<p>这种做法可以追溯到 2011 年的 DAgger，学习者先行动，专家再为它实际遇到的状态提供标注。到了 2023 年，GKD 把这种思路用于语言模型，允许示范和学生自己生成的回答混合训练。<a class="cite" href="#r1">[1]</a><a class="cite" href="#r6">[6]</a></p>
+<details><summary>从 SFT 到正向 KL，示范里保存了哪些信息？</summary>
+<p>把题目写成 x，教师的示范写成 y*。训练时把示范中当前位置之前的内容放在学生面前，让它预测下一个 token，也就是模型一次生成的文本单位。看到「搜索群名」和搜索结果，学生就学着接上老师的下一步「核对 ID」。每一步都用示范里的历史，这种训练方式叫 teacher forcing。</p>
 
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">F</mi><mi mathvariant="normal">T</mi></mrow></msub><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>t</mi></munder><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msubsup><mi>y</mi><mi>t</mi><mo>∗</mo></msubsup><mo>∣</mo><mi>x</mi><mo separator="true">,</mo><msubsup><mi>y</mi><mrow><mo>&lt;</mo><mi>t</mi></mrow><mo>∗</mo></msubsup><mo stretchy="false">)</mo></mrow></semantics></math></span></div>
 
@@ -224,58 +287,77 @@ h3[id],div[id]{scroll-margin-top:10px}
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="double-struck">E</mi><mrow><mi>y</mi><mo>∼</mo><mi>q</mi></mrow></msub><mo stretchy="false">[</mo><mo>−</mo><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>=</mo><mi>H</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">(</mo><mi>q</mi><mi mathvariant="normal">∥</mi><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">)</mo></mrow></semantics></math></span></div>
 <p>例如上面三种动作若按 70%、29%、1% 反复采样，足够多的样本能近似这组频率。若每次都取最高分动作，或只留下验证通过的答案，训练数据反映的是解码与筛选后的分布。对一条示范做 SFT，不能据此说已经匹配了原教师的完整分布。</p>
 </details>
-<h3 id="imitation">那条没有被保存的示范</h3>
-<p>现在让学生关掉示范，自己操作。第一步搜索成功，第二步它点进了归档群。接下来最重要的动作是<strong>退出，再核对 ID</strong>。可老师每一次都选对了，整套示范里可能根本没有「退出」这一步。</p>
-<p>即使给学生看过老师每一步的完整概率，这个问题也可能原封不动。老师给出的概率回答的是「我现在看到两个群，该怎么选」，学生此刻却需要知道「我已经选错群了，怎么办」。训练和实际使用遇到的历史不同，前面的偏差就能一路传下去。这就是自回归生成里的暴露偏差。</p>
-<p>我们当然可以专门请老师演示一次选错群后的处理。但下一版学生也许选对了群，却在发送超时后重复点击。与其提前猜遍学生会犯的错，何不让学生先做一遍，再请老师来看它卡在了哪里？</p>
-</section>
-
-<section id="signal">
-<div class="part">Ⅱ　学生自己采样</div>
-<h2>把老师请到学生走过的那条路上</h2>
-<p>这一次，学生先独立操作，系统留下它的动作和真实的工具返回。轮到老师时，让它也看到那条「已进入归档群」的记录，再问它下一步该怎么做。老师没有必要重演整段操作，只需在学生走过的每个位置上给出判断。</p>
-
-<figure>
-<div class="scroll"><table>
-<thead><tr><th>训练方式</th><th>模型看到的历史</th><th>监督下一步</th></tr></thead>
-<tbody>
-<tr><td>离线模仿</td><td>查群 → 选对群</td><td>核对后发送</td></tr>
-<tr><td>在线蒸馏</td><td>查群 → 误入归档群</td><td>教师给「返回」更高概率</td></tr>
-<tr><td>结果奖励</td><td>学生完成整条操作</td><td>验证消息最终发到了哪里</td></tr>
-</tbody></table></div>
-<figcaption>同一条任务可以同时用三种信号。这里的「返回」简化为一个动作，多 token 的工具调用要逐位置计分。</figcaption>
-</figure>
-
-<p>这就是在线策略蒸馏（On-Policy Distillation，OPD）里的 <em>on-policy</em>。同一道题反复训练，题目可以不变，每轮回答却由当时的学生生成。学生学会退出后，下一轮老师就可能开始指导它怎样重新选群。监督的内容随着学生的行为改变。</p>
-<p>这个想法能追溯到 2011 年的 DAgger。它让学习者参与生成轨迹，向专家询问实际访问到的状态应该怎样处理，再把标注加入训练集。<a class="cite" href="#r1">[1]</a> 到了语言模型上，专家还能给出每个候选 token 的概率。2023 年的 GKD 把这种做法和已有示范放进同一套训练流程。<a class="cite" href="#r6">[6]</a></p>
+</details>
+<details><summary>从 DAgger 到 GKD，示范和学生轨迹能混着用吗？</summary>
 <p>设 λ 是学生自己生成回答的比例，ρ 表示按先选序列、再选位置的方式得到的历史分布。只要改变 λ，就能从纯示范过渡到纯学生采样。</p>
 
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ρ</mi><mi>λ</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>λ</mi><mo stretchy="false">)</mo><msub><mi>ρ</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi></mrow></msub><mo>+</mo><mi>λ</mi><msub><mi>ρ</mi><msub><mi>p</mi><mi>θ</mi></msub></msub></mrow></semantics></math></span></div>
 
 <p>注意，这里还没有换过损失函数。λ 取 1 时，学生已经完全自己做题，我们依然可以在归档群这个前缀上，用老师的软标签算正向 KL。GKD 在 GSM8K 推理实验中就观察到，完全使用学生轨迹时，正向 KL 也能取得良好效果。<a class="cite" href="#r6">[6]</a></p>
-<p>那么，为什么许多训练代码最后写成了 <code>teacher_logp - student_logp</code>？关键在于老师能返回多少信息。若词表有十几万项，一条回答有几万个位置，保存每一步的完整分布很贵。假如老师只告诉我们<strong>学生刚才选的那个动作</strong>有多合理，能不能也做蒸馏？</p>
+</details>
+<p>学生已经写完了整份回答。老师怎样给其中的第二步打分，又不偷看第三步？</p>
 </section>
+
+<section id="signal">
+<div class="part">02　两种 OPD 实现</div>
+<h2>老师看同一份回答，可以给出两种反馈</h2>
+<p>记题目为 x，学生生成了 a₁、a₂、a₃、a₄ 四个 token。这里为了看清计算过程，用一个 token 表示一次动作。真实工具调用往往占多个 token，工具返回也要进入后续前缀。</p>
+<p>教师只需把这段已知文本读一遍。因果掩码让每个预测位置只能看到此前的内容，所以四个位置的分数可以在<strong>一次前向计算</strong>里并行得到。</p>
+<figure class="causal">
+<div><span>预测目标</span><b>a₁</b><b>a₂</b><b>a₃</b><b>a₄</b></div>
+<div><span>可见的前缀</span><span>x</span><span>x a₁</span><span>x a₁ a₂</span><span>x a₁ a₂ a₃</span></div>
+<figcaption>例如给 a₃ 打分用的是 q(a₃ | x, a₁, a₂)。在代码里用 a₂ 所在位置输出的 logits 预测 a₃。真正生成这串 token 时，学生仍要依次采样。</figcaption>
+</figure>
+<p>把题目和已经写下的内容统称为前缀 h。固定一个 h，学生的下一步概率记作 <strong>p</strong>，冻结教师的记作 <strong>q</strong>。同一份教师输出，训练器可以只取学生选中的一项，也可以拿到整行概率。</p>
+<figure class="grid-example">
+<div class="twins">
+<table><caption>只取选中的 token</caption><thead><tr><th>位置</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody>
+<tr><th>搜索</th><td class="pick">85%</td><td class="blank">·</td><td class="blank">·</td></tr>
+<tr><th>选群</th><td class="blank">·</td><td class="pick">5%</td><td class="blank">·</td></tr>
+<tr><th>误入后</th><td class="blank">·</td><td class="blank">·</td><td class="pick">80%</td></tr>
+<tr><th>重选</th><td class="pick">85%</td><td class="blank">·</td><td class="blank">·</td></tr>
+</tbody></table>
+<table><caption>取整个词表</caption><thead><tr><th>位置</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody>
+<tr><th>搜索</th><td class="pick">85%</td><td class="known">10%</td><td class="known">5%</td></tr>
+<tr><th>选群</th><td class="known">90%</td><td class="pick">5%</td><td class="known">5%</td></tr>
+<tr><th>误入后</th><td class="known">10%</td><td class="known">10%</td><td class="pick">80%</td></tr>
+<tr><th>重选</th><td class="pick">85%</td><td class="known">5%</td><td class="known">10%</td></tr>
+</tbody></table>
+</div>
+<figcaption>用三个候选代替大词表，每行的 A、B、C 代表该步可选的动作。深色格是学生选中的动作，数字是教师给的概率。学生选了 B 进错群，教师只给 5%。下一步它选了 C 返回，教师给 80%。点号表示训练器没有取这个值。</figcaption>
+</figure>
+<h3>只查学生选了什么（Sampled-token OPD）</h3>
+<p>学生退回了上一页。只取这一个动作的教师概率 q(返回) = 0.8，再和学生自己的 p(返回) = 0.2 比。老师给这个动作的概率是学生的 4 倍。用对数表达这个倍数，就得到常用的逐 token 反馈 A。</p>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>log</mi><mo>⁡</mo><mi>q</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>−</mo><mi>log</mi><mo>⁡</mo><mi>p</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></semantics></math></span></div>
+<p>这一次 A = ln 4 ≈ +1.386，训练要提高「返回」的概率。每步只需传一个教师对数概率。代价也很直接，学生这次如果没返回，就拿不到老师对「返回」的单独评分。</p>
+<h3>看所有备选项（Full-vocabulary OPD）</h3>
+<p>取出老师的整行概率，即使学生点了别的按钮，也能看出老师最认可「返回」。我们用 KL 散度衡量两组概率相差多远。对每个候选 v，先算老师和学生的对数概率差，再按老师给的概率求平均，就得到<strong>正向 KL</strong>。</p>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mi mathvariant="normal">F</mi></msub><mo>=</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">(</mo><mi>q</mi><mi mathvariant="normal">∥</mi><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>v</mi></munder><mi>q</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><mfrac><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow></semantics></math></span></div>
+<p>这和开头的示范学习有什么关系？假如老师按 q 反复抽样，学生用这些示范做 SFT，平均损失就比正向 KL 多一个与学生无关的常数。只保留筛选过的答案时，学生学到的是筛选后的分布。</p>
+<p>全词表的代价在于存储和通信。以 32,768 个位置、131,072 个词、每项 2 字节计，完整输出要 8 GiB。只保留每步一个 32 位对数概率则是 128 KiB。两者都需要教师前向，节省的是收集和传输的输出量。</p>
+<p><strong>Top-k 是中间做法。</strong>每步存 k 个候选的 ID 和概率。要说明是谁的 Top-k、保留了多少概率质量、截断后是否重新归一化。不同的处理会训练出不同的目标。</p>
+<details><summary>Top-k 细节　为什么截断后要加上 q − p？</summary>
+<p>考虑只保留教师排名前 k 的集合 K，p 和 q 仍取自各自的全词表归一化概率。小米 MOPD 论文式 (5) 使用下式。<a class="cite" href="#r13">[13]</a></p>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mi>K</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>K</mi></mrow></munder><mrow><mo fence="true">[</mo><msub><mi>p</mi><mi>v</mi></msub><mi>log</mi><mo>⁡</mo><mfrac><msub><mi>p</mi><mi>v</mi></msub><msub><mi>q</mi><mi>v</mi></msub></mfrac><mo>−</mo><msub><mi>p</mi><mi>v</mi></msub><mo>+</mo><msub><mi>q</mi><mi>v</mi></msub><mo fence="true">]</mo></mrow></mrow></semantics></math></span></div>
+<p>单项 p log(p/q) 对 p 的导数在 p = q 时等于 1。全词表下，概率总和约束能让常数项抵消。截断后，集合里的概率总和可以变，直接删掉尾部会改变最优点。补上 −p + q 后导数变为 log(p/q)，在 p = q 时为零。集合外的概率如何分配依然没有逐项约束。这和把 Top-k 内部重新归一化再算 KL 是两个目标。</p>
+</details>
+<p>现在有了两种反馈。只拿一个对数差，和拿整行概率算 KL，究竟在优化同一个目标吗？</p>
+</section>
+
 <section id="direction">
-<h2>只给学生做过的动作打分，反向 KL 就出现了</h2>
-
-<p>先停在归档群这一步，固定前缀 h。把学生给动作 v 的概率简写为 p(v)，冻结教师的概率写作 q(v)。模型输出的原始分数叫 logits，经过 softmax 后就得到概率。先假设双方使用同一词表，每项概率都大于零，采样时没有截断。下面用自然对数，logprob 指对数概率。</p>
-
-<p>两种 KL 比较的是同一对概率。把它们并排写下来，看每个对数比前面乘的是谁。</p>
-
+<div class="part">03　选择损失函数</div>
+<h2>为什么学生自己采样时，常用反向 KL？</h2>
+<p><strong>因为学生采到每个动作的频率，恰好就是反向 KL 需要的权重。</strong> 仍然停在「误入归档群」这一步，把所有操作简化成返回和发送。假设师生词表相同，每个动作概率都大于零，学生按原分布采样。</p>
 <div class="equations">
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mi mathvariant="normal">F</mi></msub><mo>=</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">(</mo><mi>q</mi><mi mathvariant="normal">∥</mi><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>v</mi></munder><mi>q</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><mfrac><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow></semantics></math></span></div>
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mi mathvariant="normal">R</mi></msub><mo>=</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">(</mo><mi>p</mi><mi mathvariant="normal">∥</mi><mi>q</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>v</mi></munder><mi>p</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><mfrac><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow></semantics></math></span></div>
 </div>
-
-<p>第一行按教师 q 加权，适合刚才的示范学习。第二行把权重换成学生 p，正好就是学生实际选中各动作的频率。因此学生从 p 抽到动作 a 后，只需要查询一次 q(a)，就能估计第二行。我们把它称为<strong>反向 KL</strong>。</p>
-<h3>老师比学生更认同这一步，就鼓励它</h3>
-<p>把单个动作的对数比取负，记作优势 A。按学生分布采样时，这个信号的期望恰好就是负的反向 KL。</p>
-
-<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>log</mi><mo>⁡</mo><mi>q</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>−</mo><mi>log</mi><mo>⁡</mo><mi>p</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></semantics></math></span></div>
+<p>看求和符号后的第一项。正向 KL 按教师 q 加权，反向 KL（也叫逆向 KL）按学生 p 加权。学生以 20% 的概率返回、80% 的概率发送，重复采样 100 次，平均有 20 次返回、80 次发送。用这些频率去平均刚才的 A，就有</p>
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="double-struck">E</mi><mrow><mi>a</mi><mo>∼</mo><mi>p</mi></mrow></msub><mi>A</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><msub><mi>D</mi><mi mathvariant="normal">R</mi></msub></mrow></semantics></math></span></div>
-<p>例如学生只有 20% 的概率返回，教师给了 80%。如果学生碰巧返回，优势为 ln 4 ≈ +1.386。如果它继续发送，优势为 ln ¼ ≈ −1.386。单个动作可以受到表扬，所有动作的平均优势依然不大于零。</p>
+<p>返回得到 +1.386，发送得到 −1.386。平均反馈是 0.2 × 1.386 + 0.8 × (−1.386) ≈ −0.832，所以反向 KL 约为 0.832。<strong>一个动作的反馈有正有负，整个分布的 KL 始终非负。</strong></p>
+<details><summary>实验一　改变师生概率，看对数差如何变号</summary>
 <figure class="lab" id="prob-lab">
-<h3>实验一　学生该更常返回吗？</h3>
+
 <p>只保留返回与发送两个动作。拖动滑块，看哪一个动作会被鼓励。</p>
 <div class="controls">
 <label>学生 p（返回）<output id="pval" for="p">20%</output><input id="p" type="range" min="1" max="99" value="20"></label>
@@ -288,23 +370,10 @@ h3[id],div[id]{scroll-margin-top:10px}
 <p id="readout" aria-live="polite">平均优势 −0.832。学生平均每 100 次只会采到 20 次返回。</p>
 <figcaption>选「学生很少返回」后，返回的优势会很大，但采到它的机会也很少。全词表方法在每个已访问前缀上都能看到这个候选。</figcaption>
 </figure>
-<h3>从一个数到一次更新</h3>
-<p>反向 KL 的值容易估计，梯度还要多走一步。因为 p 同时出现在加权项和对数里，对两处求导，再用概率和恒等于 1 消掉多余项，就得到下面的固定前缀梯度。</p>
-<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">∇</mi><mi>θ</mi></msub><msub><mi>D</mi><mi mathvariant="normal">R</mi></msub><mo>=</mo><mo>−</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>a</mi><mo>∼</mo><mi>p</mi></mrow></msub><mrow><mo fence="true">[</mo><mi>A</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><msub><mi mathvariant="normal">∇</mi><mi>θ</mi></msub><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo>∣</mo><mi>h</mi><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow></mrow></semantics></math></span></div>
-<details><summary>展开推导　为什么有一项可以消掉？</summary>
-<p>教师固定，分别对 p 和 log p 求导。为省略下标，下面写 ∇ 表示对 θ 求导。</p>
-<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∇</mi><msub><mi>D</mi><mi mathvariant="normal">R</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>v</mi></munder><mi mathvariant="normal">∇</mi><mi>p</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mrow><mo fence="true">(</mo><mi>log</mi><mo>⁡</mo><mfrac><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>+</mo><mn>1</mn><mo fence="true">)</mo></mrow></mrow></semantics></math></span></div>
-<p>常数 1 对应的和为 ∇∑ p(v) = ∇1 = 0。剩下的 ∇p(v) 可以写成 p(v)∇log p(v)，把求和换成对 p 的期望就得到上式。</p>
-<p>换个角度看，在固定前缀下只把采样分布从 p 换成 b，期望上升方向的偏差就是下式。</p>
-<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>g</mi><mo>=</mo><munder><mo>∑</mo><mi>v</mi></munder><mo stretchy="false">[</mo><mi>b</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>−</mo><mi>p</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mi>A</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><msub><mi mathvariant="normal">∇</mi><mi>θ</mi></msub><mi>log</mi><mo>⁡</mo><mi>p</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></semantics></math></span></div>
-<p>师生在某个动作上分歧越大，该动作上的采样误差越值得查。这个推导暂时固定了前缀，只覆盖了训推不一致的一部分。<a class="cite" href="#r15">[15]</a></p>
 </details>
-<p>实现时，把同一快照产生的 A 当常数，用可求导的学生 logprob 乘它。记 sg 为停止梯度。对下面这个代理损失做一次梯度下降，就能在期望上得到刚才的更新。</p>
-<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">ℓ</mi><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">G</mi></mrow></msub><mo>=</mo><mo>−</mo><mi mathvariant="normal">sg</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">[</mo><mi>A</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo>∣</mo><mi>h</mi><mo stretchy="false">)</mo></mrow></semantics></math></span></div>
-<p>这里有个很容易写错的地方。直接对采样后的 <code>log_p - log_q</code> 求导，只会留下 ∇log p，它在 p 下的期望是零。把 A 放进代理损失后如果忘了 <code>detach()</code>，又会多出一条穿过 A 的梯度路径。若直接对全词表的 KL 求导，则应保留学生概率的两条梯度路径。</p>
-
-<h3 id="kl-comparison">既然正向也能用，选择反向付出了什么代价？</h3>
-<p>仍然让学生自己走到归档群。老师给「返回」80% 的概率，学生却只给 1%。<strong>反向 KL 能压低罕见动作被采中时的极端权重，代价是把这个动作教给学生的力度也变小了。</strong></p>
+<p>正向 KL 也能在学生轨迹上用。拿到全词表，直接算第一行即可。如果只拿学生抽到的一个动作，就得把采样频率从 p 换成 q，乘上 q(a)/p(a)。当两者相差很大时，这个比值会让少量样本左右整次更新。<a class="cite" href="#r6">[6]</a><a class="cite" href="#r17">[17]</a></p>
+<h3 id="kl-comparison">选反向 KL，付出了什么代价？</h3>
+<p>让学生更少返回，把概率从 20% 调到 1%，老师仍给 80%。此时两种损失都想增加返回概率，但力度相差很大。</p>
 <table class="kl-table" aria-labelledby="kl-comparison">
 <thead><tr><th scope="col">比较项</th><th scope="col">正向 KL<small>D<sub>KL</sub>(q ‖ p)</small></th><th scope="col">反向 KL<small>D<sub>KL</sub>(p ‖ q)</small></th></tr></thead>
 <tbody>
@@ -315,8 +384,19 @@ h3[id],div[id]{scroll-margin-top:10px}
 <tr><th scope="row">主要风险</th><td>单动作估计容易被少数大权重样本主导。</td><td>低概率的好动作难学回来。教师概率极低时也会出现很大的负权重。</td></tr>
 <tr><th scope="row">何时优先试</th><td>能拿到教师完整分布，希望学生学会漏掉的工具或多种合法解法。</td><td>师生已有相近的解题能力，希望用现有采样流程纠正学生常犯的错。</td></tr>
 </tbody></table>
-<p class="hint">表中 p 是学生，q 是教师。全词表更新指学习率为 1 时「返回」这个 logit 的变化量。单动作权重还要乘以对数概率的梯度，才是一次更新量。</p>
+<p class="hint">表中 p 是学生，q 是教师。logit 是 softmax 之前的分数。全词表更新指直接优化这两个分数、学习率取 1 时，「返回」分数的变化量。单动作权重还要乘以对数概率的梯度，才是一次更新量。</p>
 <p>表里有个看似矛盾的地方。正向 KL 对「返回」的期望更新更强，可如果只让老师给学生选中的动作打分，独立采 32 次仍有 <strong>72.5%</strong> 的概率一次返回都看不到。偶尔采到一次，它就得以 80 倍的权重补回平时缺失的信号。这个波动来自采样方式。拿到全词表时，正向 KL 可以直接算软标签交叉熵，无需等学生碰巧选中「返回」。<a class="cite" href="#r6">[6]</a><a class="cite" href="#r17">[17]</a></p>
+<p>当老师有多种解法，学生又很难全学会时，正向 KL 往往更重视覆盖不同解法（mass-covering），反向 KL 则更容易集中到其中一种（mode-seeking）。若学生能完整表示 q，两种目标的最优解都是 p = q。</p>
+<details><summary>算例　老师有两种好办法，两种 KL 会选同一个学生吗？</summary>
+<p>在搜索结果页，教师喜欢核对群 ID 或查最近消息，极少直接发。假设受模型容量限制，只能在下表两种学生中选一个。表中的 KL 用三项概率直接求和，越小越好。</p>
+<table class="scores"><thead><tr><th>模型</th><th>核对 ID</th><th>看消息</th><th>直接发</th></tr></thead><tbody>
+<tr><td>教师</td><td>49%</td><td>49%</td><td>2%</td></tr>
+<tr><td>学生甲</td><td>33%</td><td>33%</td><td>34%</td></tr>
+<tr><td>学生乙</td><td>97%</td><td>1%</td><td>2%</td></tr>
+</tbody></table>
+<p><strong>正向 KL 选甲。</strong>甲为 0.331，乙为 1.572。乙几乎放弃了「看消息」，而这占了老师近一半的概率。</p>
+<p><strong>反向 KL 选乙。</strong>甲为 0.702，乙为 0.623。甲给「直接发」分了 34%，远高于老师的 2%。乙虽然只熟练掌握一种检查方法，却更少直接发送。</p>
+</details>
 <details><summary>展开推导　全词表更新为什么是 +0.790 和 +0.059？</summary>
 <p>记学生 softmax 前第 j 个分数为 z<sub>j</sub>。对 log softmax 求导得到 ∂log p<sub>i</sub>/∂z<sub>j</sub> = δ<sub>ij</sub> − p<sub>j</sub>，其中 δ<sub>ij</sub> 在 i = j 时为 1，其他时候为 0。代入两种 KL，得到损失梯度。</p>
 <div class="equations">
@@ -324,7 +404,6 @@ h3[id],div[id]{scroll-margin-top:10px}
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi>D</mi><mi mathvariant="normal">R</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi>z</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><msub><mi>p</mi><mi>j</mi></msub><mrow><mo fence="true">(</mo><mi>log</mi><mo>⁡</mo><mfrac><msub><mi>p</mi><mi>j</mi></msub><msub><mi>q</mi><mi>j</mi></msub></mfrac><mo>−</mo><msub><mi>D</mi><mi mathvariant="normal">R</mi></msub><mo fence="true">)</mo></mrow></mrow></semantics></math></span></div>
 </div>
 <p>对「返回」取 p<sub>j</sub> = 0.01、q<sub>j</sub> = 0.8，另一个动作的概率分别是 0.99 和 0.2。反向 KL 约为 1.540。对损失梯度取负，正向得到 0.8 − 0.01 = 0.790，反向得到 0.01 × (1.540 + ln 80) ≈ 0.059。两者在这个例子里都鼓励返回，区别在于这一步迈得多大。</p>
-<p>这也是「正向偏覆盖、反向偏择模」的直觉来源。若学生能自由拟合这个分布，两种 KL 都在 p = q 时最小。上面的差别描述的是训练途中一次更新的力度。</p>
 </details>
 <details><summary>展开推导　为什么单动作权重一个是比值，一个是对数？</summary>
 <p>记 u = q(a)/p(a)，s(a) = ∇log p(a) 是动作 a 的对数概率梯度，也叫 score。正向 KL 的下降方向本来按教师加权，改由学生抽取动作后，需要乘 u 来还原教师的期望。反向 KL 原本就按学生加权，沿用前面推导的对数比即可。</p>
@@ -332,8 +411,9 @@ h3[id],div[id]{scroll-margin-top:10px}
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><mi mathvariant="normal">∇</mi><msub><mi>D</mi><mi mathvariant="normal">R</mi></msub><mo>=</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>a</mi><mo>∼</mo><mi>p</mi></mrow></msub><mo stretchy="false">[</mo><mi>log</mi><mo>⁡</mo><mi>u</mi><mtext> </mtext><mi>s</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow></semantics></math></span></div>
 <p>这两式假设动作确实从 p 抽取。若实际采样时用了 top-p 截断，某些教师认可的动作就可能永远采不到。只给已采到的动作打分，无法靠比率补回被截掉的部分。</p>
 </details>
+<details><summary>实验二　把采样次数从 1 调到 128，观察更新的波动</summary>
 <figure class="lab" id="grad-lab">
-<h3>实验二　采样次数增加后，哪一行会变？</h3>
+
 <p>教师返回概率固定为 80%。先只拖动采样次数，观察最后两行。再调高学生的返回概率，看两种 KL 的更新如何变化。数值均为「返回」logit 的更新量，未减基线或裁剪。</p>
 <div class="controls">
 <label>学生返回概率<output for="rare" id="rare-val">1%</output><input id="rare" type="range" min="1" max="99" value="1"></label>
@@ -350,8 +430,84 @@ h3[id],div[id]{scroll-margin-top:10px}
 <p id="miss" aria-live="polite">采 32 次仍看不到返回的概率为 72.5%。</p>
 <figcaption>二点分布可以精确计算。两种更新值为 a、b 时，n 次独立采样的平均值标准差为 |a − b|√[p(1 − p)/n]。换一个基线可以改变方差。选「师生相同」会看到正向权重 u 仍有噪声，改用 u − 1 就能消去此处的噪声。</figcaption>
 </figure>
-<h3 id="variants">OPD+ 要解决的另一种错误，增加采样次数也没用</h3>
-<p>刚才增加采样次数，样本均值的波动会变小，期望更新却不会变。要是期望更新本身就指错了方向呢？2026 年 5 月，Zhao 等人的 OPD+ 检查了一个容易写错的地方。反向 KL 可以直接拿单个动作的负代价当优势，换成正向 KL 后，这样写会怎样？<a class="cite" href="#r17">[17]</a></p>
+</details>
+<p>放到训练流程里，学生连工具都不会调用时，可以先用示范把基本动作教会。等它能独立走到关键步骤，再用逐步反馈纠正常犯的错误。接下来只差最后一步，如何让一个正负分数真正改变模型参数？</p>
+</section>
+<section id="trajectory">
+<div class="part">04　从反馈到梯度</div>
+<h2>有了教师打分，怎样更新学生？</h2>
+<p>如果熟悉策略梯度，可以把「返回」想成学生刚采取的动作。强化学习训练器需要一个数，告诉它这次要把动作的概率往上调还是往下调。单 token OPD 可以直接用师生对数概率差作为这个数。</p>
+<div class="equations">
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>log</mi><mo>⁡</mo><mi>q</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>−</mo><mi>log</mi><mo>⁡</mo><mi>p</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></semantics></math></span></div>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">ℓ</mi><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">G</mi></mrow></msub><mo>=</mo><mo>−</mo><mi mathvariant="normal">sg</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">[</mo><mi>A</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo>∣</mo><mi>h</mi><mo stretchy="false">)</mo></mrow></semantics></math></span></div>
+</div>
+<p>sg 表示停止梯度。固定这次的 A，再对学生的 log p 求导。采到返回时，A 是正的，最小化损失就会提高返回概率。若采到发送，A 是负的，更新方向反过来。</p>
+<p>为什么不直接对 <code>log_p − log_q</code> 求导？采样完成后，那个离散动作已经固定了，自动微分只会得到 ∇log p。它在学生分布下的期望恰好为零。上面的代理损失把采样概率随参数变化的那部分影响算了回来。</p>
+<details><summary>推导　为什么代理损失能给出反向 KL 的梯度？</summary>
+<p>反向 KL 的值容易估计，梯度还要多走一步。因为 p 同时出现在加权项和对数里，对两处求导，再用概率和恒等于 1 消掉多余项，就得到下面的固定前缀梯度。</p>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">∇</mi><mi>θ</mi></msub><msub><mi>D</mi><mi mathvariant="normal">R</mi></msub><mo>=</mo><mo>−</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>a</mi><mo>∼</mo><mi>p</mi></mrow></msub><mrow><mo fence="true">[</mo><mi>A</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><msub><mi mathvariant="normal">∇</mi><mi>θ</mi></msub><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo>∣</mo><mi>h</mi><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow></mrow></semantics></math></span></div>
+<p>教师固定，分别对 p 和 log p 求导。为省略下标，下面写 ∇ 表示对 θ 求导。</p>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∇</mi><msub><mi>D</mi><mi mathvariant="normal">R</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>v</mi></munder><mi mathvariant="normal">∇</mi><mi>p</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mrow><mo fence="true">(</mo><mi>log</mi><mo>⁡</mo><mfrac><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>+</mo><mn>1</mn><mo fence="true">)</mo></mrow></mrow></semantics></math></span></div>
+<p>常数 1 对应的和为 ∇∑ p(v) = ∇1 = 0。剩下的 ∇p(v) 可以写成 p(v)∇log p(v)，把求和换成对 p 的期望就得到上式。</p>
+<p>换个角度看，在固定前缀下只把采样分布从 p 换成 b，期望上升方向的偏差就是下式。</p>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>g</mi><mo>=</mo><munder><mo>∑</mo><mi>v</mi></munder><mo stretchy="false">[</mo><mi>b</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>−</mo><mi>p</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mi>A</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><msub><mi mathvariant="normal">∇</mi><mi>θ</mi></msub><mi>log</mi><mo>⁡</mo><mi>p</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></semantics></math></span></div>
+<p>师生在某个动作上分歧越大，该动作上的采样误差越值得查。这个推导暂时固定了前缀，只覆盖了训推不一致的一部分。<a class="cite" href="#r15">[15]</a></p>
+<p>这里讨论固定前缀、同策略采样下的期望梯度。用全词表直接求导时，学生概率的两条梯度路径都要保留。</p>
+</details>
+<details><summary>实现　一次同步更新的伪代码与零优势测试</summary>
+<p>下面用每条序列等权的采样动作版作为对照。假设采样器与训练器用相同权重、相同精度和未经截断的分布，一批只更新一次。<code>score_next</code> 返回每个目标 token 在前一位置预测下的 logprob，教师按样本路由后把结果还原到原始顺序。</p>
+<pre><code># 伪代码 · 每行一条轨迹，位置维已对齐
+batch = rollout(student, prompts, temperature=1, top_p=1)
+m = batch.assistant_action_mask
+assert m.any(dim=-1).all()
+with no_grad():
+    log_q = score_next(frozen_teachers, batch, route=batch.domain)
+log_p = score_next(student, batch)
+adv = (log_q - log_p.detach()).masked_fill(~m, 0)
+token_loss = -adv * log_p.masked_fill(~m, 0)
+loss = (token_loss.sum(-1) / m.sum(-1)).mean()
+optimizer.zero_grad()
+loss.backward()
+optimizer.step()</code></pre>
+<p>把教师换成学生的冻结副本，关闭 dropout，在两端输入同一串 token。此时有效位置上的优势应接近零。若只在工具返回后的第一个 token 上出现尖峰，先查拼接模板和位移。如果所有位置都偏，核对温度、词表、精度和权重版本。</p>
+</details>
+<p>这样就能复用 RL 的采样、前向和反向传播流程。GRPO 常用同题多条回答的相对得分构造优势，逐 token OPD 直接比较两个模型的概率，一条回答也能提供反馈。若又加组内标准化、裁剪或结果奖励，就要重新检查更新目标。<a class="cite" href="#r8">[8]</a></p>
+<h3>选错群的那一步，也要承担后面的代价吗？</h3>
+<p>假设老师和学生面对两个群名时，给出的选择概率完全相同，因此选群这一步的优势为零。点进项目群以后，两者都能顺利发完消息。点进归档群以后，老师会退出，学生却经常直接发送。两条分支未来的师生差距很不一样。</p>
+<p>只看眼前的反馈，选群这一步不会得到直接纠正。把后续反馈也累加回来，学生就能学到进入归档群的额外代价。两种做法在长回答上有明显的取舍。</p>
+<table class="kl-table"><thead><tr><th>更新方式</th><th>本步反馈</th><th>累加后续反馈</th></tr></thead>
+<tbody><tr><th>使用的信号</th><td>当前的 A<sub>t</sub></td><td>从 t 到结尾的 A 之和</td></tr>
+<tr><th>适合什么</th><td>逐步模仿，减少远处动作带来的采样噪声。</td><td>希望早期决定也能从未来的师生分歧中学习。</td></tr>
+<tr><th>代表做法</th><td>Thinking Machines 的零折扣实现。<a class="cite" href="#r8">[8]</a></td><td>MiniLLM 的序列梯度分解，区分当前项和未来项。<a class="cite" href="#r5">[5]</a></td></tr></tbody></table>
+<details><summary>推导　从单步到序列反向 KL，为什么会出现未来项？</summary>
+<p>把整个回答的概率写成各步条件概率的乘积，取对数后就能逐项相加。以下考虑固定长度或以 EOS 结束的完整生成，历史包含题目，p 和 q 遵循同一环境与终止规则。</p>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><msub><mi>h</mi><mi>t</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><msub><mi>y</mi><mrow><mo>&lt;</mo><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></mrow></semantics></math></span></div>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi><mi>q</mi><mo stretchy="false">(</mo><mi>y</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>y</mi><mo>∼</mo><msub><mi>p</mi><mi>θ</mi></msub></mrow></msub><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo stretchy="false">(</mo><mo>−</mo><msub><mi>A</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></semantics></math></span></div>
+<p>把上面的<strong>整序列目标</strong>记作 J。对序列采样分布也求导，时刻 t 选中动作后，从这一步到结尾的对数比都会贡献给它。</p>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∇</mi><mi>J</mi><mo>=</mo><mo>−</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>y</mi><mo>∼</mo><msub><mi>p</mi><mi>θ</mi></msub></mrow></msub><munder><mo>∑</mo><mi>t</mi></munder><mrow><mo fence="true">(</mo><munderover><mo>∑</mo><mrow><mi>u</mi><mo>=</mo><mi>t</mi></mrow><mi>T</mi></munderover><msub><mi>A</mi><mi>u</mi></msub><mo fence="true">)</mo></mrow><mi mathvariant="normal">∇</mi><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></semantics></math></span></div>
+<details><summary>展开推导　过去的优势为什么可以去掉？</summary>
+<p>先把整段 y 看成一个大动作，套用前面推导的梯度公式。整段的优势是 ∑ A<sub>u</sub>，整段的 score 是 ∑ ∇log p<sub>t</sub>。展开两者乘积后，对于 u &lt; t，A<sub>u</sub> 在给定 h<sub>t</sub> 时已经确定。此时对第 t 步动作求条件期望，score 的期望为零，因此所有过去项都消失。未来的项依赖今天选了哪个动作，通常不能这样消去。</p>
+<p>这里没有按随机回答长度取平均。若在每条轨迹上再除以它的实际长度，早期动作也可能影响这个分母，不能把上述等式直接搬过去。</p>
+</details>
+
+<p><strong>MiniLLM 把当下和未来分开算。</strong> 把公式中括号内的和分成当前的 A<sub>t</sub> 和未来的 G<sub>t+1</sub> = ∑<sub>u&gt;t</sub> A<sub>u</sub>。记 s<sub>t</sub> 为本步的 score。当前项给定前缀后可以枚举词表，未来项才需要靠继续生成来估计。用本文符号重写论文式 (3)，左边仍是整序列损失的梯度。<a class="cite" href="#r5">[5]</a></p>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∇</mi><mi>J</mi><mo>=</mo><mi mathvariant="double-struck">E</mi><munder><mo>∑</mo><mi>t</mi></munder><mrow><mo fence="true">[</mo><mi mathvariant="normal">∇</mi><msub><mi>D</mi><mi mathvariant="normal">R</mi></msub><mo stretchy="false">(</mo><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>G</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><msub><mi>s</mi><mi>t</mi></msub><mo fence="true">]</mo></mrow></mrow></semantics></math></span></div>
+<p>例如模型在「查一下群 ID」和「直接发」之间犹豫。前一项能在当前页面就比较两个动作，后一项还能把以后为选错群付出的代价传回来。这里的 ∇D<sub>R</sub>(h<sub>t</sub>) 固定 h<sub>t</sub> 求导。若省掉未来项，就回到了前面讨论的局部梯度。</p>
+<p>较小的学生模型有时会反复生成同一段短语。MiniLLM 还尝试在每次选 token 时混入一部分教师概率，引导学生离开这类路径，再用重要性权重处理采样分布变化。这里混合的是<strong>同一步的动作分布</strong>。</p>
+
+<p>这与前面 GKD 在不同来源的整条示范之间切换有所不同。GKD 把生成出来的历史当作固定数据，直接在这些历史上做局部匹配。MiniLLM 的分解则明确保留了后续回报。两篇工作都在 2023 年 6 月公开，却对同一个问题给出了不同的计算方案。<a class="cite" href="#r5">[5]</a><a class="cite" href="#r6">[6]</a></p>
+<div class="note"><strong>看公式时，先看哪一部分停止了梯度。</strong>整序列 KL 可以按时间分解。冻结采到的前缀再做局部 KL 更新，与对整个轨迹分布求梯度，通常会得到不同的更新。全词表计算也只能消除当前前缀下抽一个动作的噪声。</div>
+</details>
+<h3 id="variants">OPD 的后续工作，分别改了哪一步？</h3>
+<p>读到一个新方法，可以先找它修改了训练流程里的哪一行。2023 年的 GKD 和 MiniLLM 分别讨论用哪些轨迹、反馈往前传多远。2025 年 Thinking Machines 用零折扣简化了逐步更新。到了 2026 年，几项工作又把焦点放在 A 的计算上。<a class="cite" href="#r8">[8]</a></p>
+<table class="routes"><thead><tr><th>方法</th><th>要解决的问题</th><th>具体改动</th></tr></thead><tbody>
+<tr><td>GKD <a class="cite" href="#r6">[6]</a></td><td>示范和学生轨迹怎么分配？</td><td>混合两种来源，在访问到的前缀上匹配分布。</td></tr>
+<tr><td>MiniLLM <a class="cite" href="#r5">[5]</a></td><td>早期动作如何影响后文？</td><td>从整条回答的反向 KL 出发，分开估计当前与未来的梯度。</td></tr>
+<tr><td>OPD+ <a class="cite" href="#r17">[17]</a></td><td>换了散度，原来的优势还能用吗？</td><td>把奖励本身对学生参数的依赖也纳入求导。</td></tr>
+<tr><td>OPD² <a class="cite" href="#r19">[19]</a></td><td>如何只提取教师后训练带来的变化？</td><td>比较后训练教师与其基础模型的对数概率。</td></tr>
+<tr><td>Dr. OPD <a class="cite" href="#r20">[20]</a></td><td>每个 token 都值得同样模仿吗？</td><td>用任务奖励衡量哪些位置的更新更有帮助。</td></tr>
+</tbody></table>
+<details><summary>算例　OPD+ 怎样把一次错误的 −0.943 更新修正为 +0.600？</summary>
 <p>回到学生 20%、教师 80% 的例子。把所有散度写成学生采样的形式，u = q/p。若要做正向 KL，取 f(u) = u log u，就有 E<sub>p</sub> f(u) = D<sub>F</sub>。一个很自然的代码改动是，把反向 KL 那行优势换成 <code>adv = (-u * log_u).detach()</code>，其余保持原样。试算一次就能看出问题。</p>
 <div class="scroll"><table class="scores">
 <thead><tr><th>动作</th><th>u</th><th>直接用 −f(u)</th><th>正确权重 u</th></tr></thead>
@@ -385,66 +541,25 @@ h3[id],div[id]{scroll-margin-top:10px}
 <p>代回上式即可得到表中权重。u 接近零时，反向 KL 的 log u 趋于负无穷，JS 的权重有下界 −½ log 2。u 很大时，正向的 u 线性增长，JS 只按对数增长。这能限制个别极端项的影响，但对真正应该强烈纠正的动作，反馈也会减弱。</p>
 </details>
 <p>OPD+ 表 2 的竞赛数学三项均分中，采样正向 KL 修正后是 46.39，JS 是 48.85，原始反向 KL 是 48.96，修正反向是 48.99。这里用各自最佳检查点的 avg@32，论文对低于初始化的单元格还做了显示截底。这个实验能说明实现错误会掩盖某种散度的效果，不能凭 0.03 分的差距给所有任务排出固定名次。<a class="cite" href="#r17">[17]</a></p>
-
-<p>到这里，我们已经能解释学生误入归档群时，怎样提高「返回」的概率。但错误其实发生得更早。既然已经知道后面要多绕一圈，能不能把这个代价也算到之前那次选群上？</p>
-</section>
-
-
-<section id="trajectory">
-<h2>选错群的那一步，能从后面的纠错里学到什么？</h2>
-<p>假设老师和学生面对两个群名时，给出的选择概率完全相同，因此选群这一步的优势为零。点进项目群以后，两者都能顺利发完消息。点进归档群以后，老师会退出，学生却经常直接发送。两条分支未来的师生差距很不一样。</p>
-<p>如果只看选群当下的概率，学生得不到改变选择的信号。如果把后续分歧也算回来，走进归档群的预期代价更高，学生就有动力少走这条路。这个区别正是从单步 KL 走到整段回答时多出来的。</p>
-
-<p>把整个回答的概率写成各步条件概率的乘积，取对数后就能逐项相加。以下考虑固定长度或以 EOS 结束的完整生成，历史包含题目，p 和 q 遵循同一环境与终止规则。</p>
-<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><msub><mi>h</mi><mi>t</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><msub><mi>y</mi><mrow><mo>&lt;</mo><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></mrow></semantics></math></span></div>
-<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi><mi>q</mi><mo stretchy="false">(</mo><mi>y</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>y</mi><mo>∼</mo><msub><mi>p</mi><mi>θ</mi></msub></mrow></msub><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo stretchy="false">(</mo><mo>−</mo><msub><mi>A</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></semantics></math></span></div>
-<p>把上面的<strong>整序列目标</strong>记作 J。对序列采样分布也求导，时刻 t 选中动作后，从这一步到结尾的对数比都会贡献给它。</p>
-<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∇</mi><mi>J</mi><mo>=</mo><mo>−</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>y</mi><mo>∼</mo><msub><mi>p</mi><mi>θ</mi></msub></mrow></msub><munder><mo>∑</mo><mi>t</mi></munder><mrow><mo fence="true">(</mo><munderover><mo>∑</mo><mrow><mi>u</mi><mo>=</mo><mi>t</mi></mrow><mi>T</mi></munderover><msub><mi>A</mi><mi>u</mi></msub><mo fence="true">)</mo></mrow><mi mathvariant="normal">∇</mi><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></semantics></math></span></div>
-<details><summary>展开推导　过去的优势为什么可以去掉？</summary>
-<p>先把整段 y 看成一个大动作，套用前面推导的梯度公式。整段的优势是 ∑ A<sub>u</sub>，整段的 score 是 ∑ ∇log p<sub>t</sub>。展开两者乘积后，对于 u &lt; t，A<sub>u</sub> 在给定 h<sub>t</sub> 时已经确定。此时对第 t 步动作求条件期望，score 的期望为零，因此所有过去项都消失。未来的项依赖今天选了哪个动作，通常不能这样消去。</p>
-<p>这里没有按随机回答长度取平均。若在每条轨迹上再除以它的实际长度，早期动作也可能影响这个分母，不能把上述等式直接搬过去。</p>
 </details>
-
-<h3>同样是学生生成，为什么有的实现不累加未来奖励？</h3>
-
-<p><strong>MiniLLM 把当下和未来分开算。</strong> 将括号里的和切成当前的 A<sub>t</sub> 和未来的 G<sub>t+1</sub> = ∑<sub>u&gt;t</sub> A<sub>u</sub>。记 s<sub>t</sub> 为本步的 score。当前项给定前缀后可以枚举词表，未来项才需要靠继续生成来估计。用本文符号重写论文式 (3)，左边仍是整序列损失的梯度。<a class="cite" href="#r5">[5]</a></p>
-<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∇</mi><mi>J</mi><mo>=</mo><mi mathvariant="double-struck">E</mi><munder><mo>∑</mo><mi>t</mi></munder><mrow><mo fence="true">[</mo><mi mathvariant="normal">∇</mi><msub><mi>D</mi><mi mathvariant="normal">R</mi></msub><mo stretchy="false">(</mo><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>G</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><msub><mi>s</mi><mi>t</mi></msub><mo fence="true">]</mo></mrow></mrow></semantics></math></span></div>
-<p>例如模型在「查一下群 ID」和「直接发」之间犹豫。前一项能在当前页面就比较两个动作，后一项还能把以后为选错群付出的代价传回来。这里的 ∇D<sub>R</sub>(h<sub>t</sub>) 固定 h<sub>t</sub> 求导。若省掉未来项，就回到了上一节讨论的局部梯度。</p>
-<p>较小的学生模型有时会反复生成同一段短语。MiniLLM 还尝试在每次选 token 时混入一部分教师概率，引导学生离开这类路径，再用重要性权重处理采样分布变化。这里混合的是<strong>同一步的动作分布</strong>。</p>
-
-<p>这与前面 GKD 在不同来源的整条示范之间切换有所不同。GKD 把生成出来的历史当作固定数据，直接在这些历史上做局部匹配。MiniLLM 的分解则明确保留了后续回报。两篇工作都在 2023 年 6 月公开，却对同一个问题给出了不同的计算方案。<a class="cite" href="#r5">[5]</a><a class="cite" href="#r6">[6]</a></p>
-<p>到了 2025 年 10 月，Thinking Machines 给出一个很容易复用强化学习训练器的实现。把折扣 γ 设为 0，只用每个位置自己的 A<sub>t</sub> 更新学生。<a class="cite" href="#r8">[8]</a> 好处是选群这一步不必承担后面几千个 token 的采样噪声。代价是刚才例子里的未来代价无法直接传给选群动作。若还想约束最终有没有发对群，可以另外引入结果奖励。</p>
-
-<div class="note"><strong>看公式时，先看哪一部分停止了梯度。</strong>整序列 KL 可以按时间分解。冻结采到的前缀再做局部 KL 更新，与对整个轨迹分布求梯度，通常会得到不同的更新。全词表计算也只能消除当前前缀下抽一个动作的噪声。</div>
 <details><summary>如果只想学老师新增的能力，或者只学影响结果的动作呢？</summary>
 
 <p>老师给某个词很高概率，可能只是因为基础模型一直喜欢这样说。2026 年 8 月的 OPD²（On-Policy Delta Distillation）改用后训练教师和它自己的基础模型作比较，提取后训练带来的偏好变化。<a class="cite" href="#r19">[19]</a></p>
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>A</mi><mi>t</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi></mrow></msubsup><mo>=</mo><mi>log</mi><mo>⁡</mo><msub><mi>q</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>−</mo><mi>log</mi><mo>⁡</mo><msub><mi>q</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></semantics></math></span></div>
 <p>若教师给返回 0.8，基础模型给 0.4，信号就是 ln 2。即使学生已经给了 0.8，这个差值也不会自动归零。使用它时要额外取得基础模型对同一位置的打分。</p>
-<p>同年 9 月的 Dr. OPD 问的是另一件事。群 ID 写错一次就发错了对象，少说一句礼貌用语可能无关紧要。它根据一次蒸馏更新对学生任务奖励的影响来调整各 token 的权重，再用这些权重训练学生。<a class="cite" href="#r20">[20]</a></p>
+<p>2026 年 9 月的 Dr. OPD 问的是另一件事。群 ID 写错一次就发错了对象，少说一句礼貌用语可能无关紧要。它根据一次蒸馏更新对学生任务奖励的影响来调整各 token 的权重，再用这些权重训练学生。<a class="cite" href="#r20">[20]</a></p>
 <p class="hint">OPD+ 修正优势估计，OPD² 提取教师后训练增量。两篇论文各自命名，不能从上标推断它们是同一方法的迭代版本。尚未核实 OPD++ 对应的独立论文。<a class="cite" href="#r17">[17]</a><a class="cite" href="#r19">[19]</a></p>
 </details>
-
-<h3>实际训练时，示范和 OPD 可以接着用</h3>
-<p>回到最初的目标。要让小模型尽快学会一类任务，可以先让老师演示一批规范做法，等学生能自己走到关键步骤，再让老师专门点评它的选择。离线示范负责教会学生怎么开始，OPD 接手示范没有覆盖的部分。</p>
-<p>2025 年 5 月公开的 Qwen3 报告里就有这样的对照。从同一个已经做过离线蒸馏的 8B 学生出发，一组继续做强化学习，另一组让学生在思考或非思考模式下自己回答，再在这些前缀上匹配更大教师的 logits。<a class="cite" href="#r7">[7]</a></p>
-
-<div class="scroll"><table class="scores">
-<thead><tr><th>Qwen3-8B</th><th>AIME ’25</th><th>LiveCodeBench v5</th><th>新增 GPU 小时</th></tr></thead>
-<tbody><tr><td>离线蒸馏后</td><td>42.8</td><td>42.0</td><td>—</td></tr><tr><td>再做 RL</td><td>55.5</td><td>52.9</td><td>17,920</td></tr><tr><td>再做 OPD</td><td>65.5</td><td>60.3</td><td>1,800</td></tr></tbody>
-</table></div>
-<p class="hint">Qwen3 Technical Report 表 21，摘取主分数。该对照聚焦数学与代码，已有强教师，未把从头训练教师的成本算进这两条续训路线。</p>
-
-<p>这组数学与代码实验里，OPD 用约十分之一的续训 GPU 小时取得了更高的两项分数。这个实验比较了两条续训路线。要单独看清轨迹来源和 KL 方向各自的作用，还可以把它们交叉起来，做四组对照。</p>
+<p>这些改进都围绕同一个学生展开。在更大规模的后训练中，另一个变化更关键。我们可以让学生今天跟数学专家学，明天跟代码专家学，最后只部署一个模型。</p>
 </section>
-
-<section id="kl-trajectory">
-<div class="part">Ⅱ　学生自己采样 · 附录</div>
-<h2>正向 KL、逆向 KL 与轨迹来源是否独立？</h2>
+<aside id="kl-trajectory" class="appendix">
+<details><summary><span>附录　学生自己采样</span>正向 KL、逆向 KL 与轨迹来源是否独立？</summary>
 <p><strong>在固定前缀上比较下一步分布时，可以独立选择。</strong>谁生成轨迹，决定学生在哪些情境里上课。KL 的方向，决定到了某个情境以后，用谁的概率衡量每个候选动作的重要性。</p>
 <p>比如老师和学生都可能点进归档群。假设两条记录到这里完全一样，模型看到的前缀都是 h。无论这条记录是谁生成的，都可以让老师和学生分别给「返回」和「发送」打分，再算任一方向的 KL。真正受轨迹来源影响的是，<strong>归档群这个场景在训练中出现多少次</strong>。</p>
+<details><summary>公式　把前缀来源和局部损失分开写</summary>
 <p>沿用前文记号，p 是学生，q 是教师。固定题目 x，令 μ 决定整条回答 y 由谁生成，D 决定每个前缀 h<sub>t</sub> 上的局部损失。把两项选择写在同一个式子里，就能看出它们各自的位置。</p>
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>μ</mi><mo separator="true">,</mo><mi>D</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>y</mi><mo>∼</mo><mi>μ</mi><mo stretchy="false">(</mo><mo>⋅</mo><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></msub><mrow><mo fence="true">[</mo><munder><mo>∑</mo><mi>t</mi></munder><mi>D</mi><mo stretchy="false">(</mo><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow></mrow></semantics></math></span></div>
+</details>
 <table class="kl-table" aria-label="轨迹来源与局部 KL 方向的四种组合">
 <thead><tr><th scope="col">轨迹来源</th><th scope="col">正向 KL<small>D<sub>F</sub> = KL(q ‖ p)</small></th><th scope="col">逆向 KL<small>D<sub>R</sub> = KL(p ‖ q)</small></th></tr></thead>
 <tbody>
@@ -469,6 +584,12 @@ h3[id],div[id]{scroll-margin-top:10px}
 </table>
 <p>例如，学生只以 1% 的概率返回，老师却给 80%。用学生抽到的动作估计正向 KL 时，「返回」这一项要乘 80。若额外请老师在同一个学生前缀上抽一个监督动作，这个权重就变成 1。只要后续历史仍沿学生自己的选择推进，轨迹来源就没变。</p>
 <p>一般地，实际动作分布为 b，目标加权分布为 π，权重就是 π(a)/b(a)。若 top-p 截断使某个目标动作永远采不到，单靠比率无法恢复这一项。这些权重只校正给定前缀下的动作，不能改变前缀出现的频率。要用采样结果更新参数，还要区分损失值与梯度，参见<a href="#variants">前面的 OPD+ 推导</a>。<a class="cite" href="#r17">[17]</a></p>
+<h3>如果动作是老师抽的，算反向 KL 时为什么还要乘 p/q？</h3>
+<p>学生读一遍教师写好的回答，叫做在教师轨迹上打分。只有在某个前缀下让学生自己抽下一步，那个新动作才来自 p。先分清哪一步真的发生了抽样。</p>
+<p>回到 20% 和 80% 的例子。按老师的分布采 100 次，平均有 80 次返回、20 次发送。反向 KL 需要按学生的频率计算，平均应当是 20 次返回、80 次发送。给每次返回乘 0.2/0.8，给每次发送乘 0.8/0.2，就把两项的有效权重换回了 20 和 80。</p>
+<div class="equations"><div class="eq">E<sub>q</sub>[(p/q) log(p/q)] = D<sub>R</sub></div><div class="eq">E<sub>q</sub>[log(p/q)] = −D<sub>F</sub></div></div>
+<p>不乘时，这个例子算出的平均值会从 +0.832 变成 −0.832。直接最小化第二行会把正向 KL 越推越大。若实现用的是停止梯度的优势乘 log p，漏乘权重会让策略梯度偏离反向 KL 的梯度，不能用第二行直接判断它一定学反。</p>
+<p>直接对第一行求导时要保留 p/q 的梯度。若用策略梯度代理损失，写成 <code>−sg[(p/q) A] log p</code>，只对最后的 log p 求导。这两种写法在固定前缀、教师采样下给出相同的期望梯度。</p>
 </details>
 
 <details id="kl-sequence-chain">
@@ -482,15 +603,24 @@ h3[id],div[id]{scroll-margin-top:10px}
 <p>这里按完整序列求和，并假设师生遵循相同的终止与环境规则。等式描述的是目标值。若把学生采到的前缀固定后只对局部损失求导，还会略去当前动作对未来历史的影响，详见<a href="#trajectory">从一步到整条轨迹</a>。<a class="cite" href="#r5">[5]</a></p>
 </details>
 <p>读一份蒸馏配方时，可以依次问三个问题。<strong>谁生成历史？谁给候选动作加权？训练器能看到整个词表、部分候选，还是只看到选中的动作？</strong> 分清这三件事，才知道一行 logprob 差究竟在估计什么。</p>
-</section>
+</details></aside>
 
 <section id="integration">
-<div class="part">Ⅲ　多教师合板</div>
-<h2>从教会一项任务，到把几项专长装进同一个模型</h2>
-<p><strong>如果老师与学生一样大，只是比学生多练过一门专长呢？</strong> 让工具模型教它使用软件，让数学模型教它计算，再让代码模型教它写程序，同一个学生就有机会学到多位老师的本领。</p>
+<div class="part">05　从 OPD 到 MOPD</div>
+<h2>模型不需要变小，为什么还要蒸馏？</h2>
+<p>先看一条大模型教小模型的路线。2025 年的 Qwen3 先做离线蒸馏，再让 8B 学生自己作答，跟更大的教师匹配输出分布。在报告表 21 里，AIME ’25 从 42.8 升到 65.5，LiveCodeBench v5 从 42.0 升到 60.3。<a class="cite" href="#r7">[7]</a></p>
+<details><summary>Qwen3-8B　和直接继续做 RL 相比，用了多少算力？</summary>
+<p>2025 年 5 月公开的 Qwen3 报告里就有这样的对照。从同一个已经做过离线蒸馏的 8B 学生出发，一组继续做强化学习，另一组让学生在思考或非思考模式下自己回答，再在这些前缀上匹配更大教师的 logits。<a class="cite" href="#r7">[7]</a></p>
+
+<div class="scroll"><table class="scores">
+<thead><tr><th>Qwen3-8B</th><th>AIME ’25</th><th>LiveCodeBench v5</th><th>新增 GPU 小时</th></tr></thead>
+<tbody><tr><td>离线蒸馏后</td><td>42.8</td><td>42.0</td><td>—</td></tr><tr><td>再做 RL</td><td>55.5</td><td>52.9</td><td>17,920</td></tr><tr><td>再做 OPD</td><td>65.5</td><td>60.3</td><td>1,800</td></tr></tbody>
+</table></div>
+<p class="hint">Qwen3 Technical Report 表 21，摘取主分数。该对照聚焦数学与代码，已有强教师，未把从头训练教师的成本算进这两条续训路线。</p>
+</details>
 <p>把最初的需求改长一点。用户现在说「跑一下项目里的统计脚本，算出本周相对上周的增长率，再把结果发到项目群，别发到归档群」。只会操作聊天软件的学生，这次连该发什么都不知道。</p>
 <p>分头训练专家很自然。代码团队可以用测试判断脚本是否跑对，数学团队可以检查增长率，工具团队可以核对消息实际发到了哪里。各自把模型练强之后，用户却希望从头到尾只和一个助手打交道。把分支能力收进同一个可部署模型，这一步就是本文说的<strong>合板</strong>。</p>
-<p>早在 2015 年，Policy Distillation 就尝试把多个游戏策略教给同一网络。<a class="cite" href="#r3">[3]</a> 到了今天的大语言模型，沿着 OPD 最直接的改法，就是将固定的教师 q 换成由题目决定的教师 q<sub>d</sub>。学生仍然自己采样。这个做法称为<strong>多教师在线策略蒸馏</strong>（Multi-Teacher On-Policy Distillation，MOPD）。</p>
+<p>沿用刚才的 OPD，把固定的 q 换成与任务对应的 q<sub>d</sub>。数学题问数学教师，代码题问代码教师。它们甚至可以和学生一样大。每位教师只需要在自己的领域里更强。这就是一种常见的<strong>多教师在线策略蒸馏</strong>（Multi-Teacher On-Policy Distillation，MOPD）。早在 2015 年，Policy Distillation 就尝试过把多个游戏策略教给同一网络。<a class="cite" href="#r3">[3]</a></p>
 <figure class="flow">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 306" role="img" aria-label="学生生成轨迹，按题送给数学、代码或工具教师，教师返回逐步反馈，用来更新同一个学生">
 <defs>
@@ -533,15 +663,17 @@ h3[id],div[id]{scroll-margin-top:10px}
 
 <figcaption>同一个学生生成不同任务的轨迹。一次只找对应领域的老师打分，反馈最终都更新这一个学生。</figcaption>
 </figure>
-<h3>每个团队可以独立训练，最后共用一套打分接口</h3>
-<p>如果将所有领域混进一次强化学习，脚本执行、数学判分和多轮工具交互的速度可能差很多。若按顺序一个领域接一个领域地练，最后又得找回先前的能力。小米在 2025 年 12 月发布的 MiMo-V2-Flash 把这些工作拆成了三个阶段。<a class="cite" href="#r9">[9]</a><a class="cite" href="#r13">[13]</a></p>
-
-<ol class="timeline">
-<li><b>① 先准备一个能做各类题的起点</b>通用 SFT 让模型掌握对话模板、推理格式、工具调用和基本知识。保留这份检查点，用它初始化学生，也从这里分出各领域教师。</li>
-<li><b>② 分头做专长训练</b>数学、代码、指令遵循等分支分别选数据、环境、奖励和训练时长。每个分支通过自己的留出集后，冻结准备合板的版本。此时换一个数学老师，无须重跑代码专家的 RL。</li>
-<li><b>③ 学生统一采样，按题送给专家</b>每个 batch 混合各域题目。学生先生成，路由表把题和完整轨迹送给相应教师。教师用一次因果前向计算各位置的概率，只有学生更新。下一轮用更新后的学生重新生成。</li>
-</ol>
-
+<h3>实际的后训练流程怎么安排？</h3>
+<p>以 2025 年底发布的 MiMo-V2-Flash 为例，先从通用模型分出多个专家。数学可以按答案判分，代码可以跑测试，工具任务可以交给环境验收。等各自训练完成，统一让学生生成、专家打分。这样，各领域可以使用不同的训练环境和进度，合板时共用同一套更新流程。<a class="cite" href="#r9">[9]</a><a class="cite" href="#r13">[13]</a></p>
+<table class="routes"><thead><tr><th>模型</th><th>向谁学</th><th>怎样学</th></tr></thead><tbody>
+<tr><td>MiMo-V2-Flash <a class="cite" href="#r9">[9]</a></td><td>各自训练的领域专家</td><td>逐 token 蒸馏反馈可以和整条回答的结果优势相加。</td></tr>
+<tr><td>GLM-5 <a class="cite" href="#r10">[10]</a></td><td>推理、Agent 和通用 RL 不同阶段的模型</td><td>混合对应阶段的题目，回到早期检查点取监督，缓解顺序训练带来的遗忘。</td></tr>
+<tr><td>DeepSeek-V4 <a class="cite" href="#r11">[11]</a></td><td>十多位领域专家，按任务向相关专家学习</td><td>用全词表反向 KL 降低动作采样噪声。缓存教师末层隐状态，在训练时重建 logits。</td></tr>
+<tr><td>Nemotron 3 Ultra <a class="cite" href="#r12">[12]</a></td><td>多位专长不同的教师</td><td>先用示范预热，再做多教师蒸馏。合板后的学生可作为下一轮的起点。</td></tr>
+<tr><td>Kimi K3 <a class="cite" href="#r14">[14]</a></td><td>按领域和推理强度，从九位教师里选一位</td><td>用采到的 token 算师生对数概率差，对正负两侧的极端值做裁剪。</td></tr>
+</tbody></table>
+<p>读这张表时要区分两件事。<strong>有多少位教师</strong>决定能覆盖多少种专长，<strong>每位教师返回多少概率</strong>决定每个位置能得到多细的监督。全词表指的是一个位置上所有候选 token，不能据此推断每道题都要传给所有教师。</p>
+<details><summary>公式　从单教师 KL 到多领域加权损失，怎样加入结果奖励？</summary>
 <p>把一次更新写下来，就能看出从 OPD 到 MOPD 究竟变了什么。内层仍是熟悉的逐位置反向 KL，外层多了抽哪一门课、请哪位老师，以及这门课占多少权重。</p>
 
 <p>给每个领域 d 一个权重 w<sub>d</sub>，和为 1。令 D<sub>d</sub> 是该域的提示词分布，q<sub>d</sub> 是对应的教师，β 是本轮采样时的学生快照。把采回来的前缀固定，按每条回答的有效动作数 M 归一化，得到一种可直接训练的局部目标。</p>
@@ -550,40 +682,23 @@ h3[id],div[id]{scroll-margin-top:10px}
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">ℓ</mi><mi>d</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>M</mi></mfrac><munder><mo>∑</mo><mi>t</mi></munder><msub><mi>m</mi><mi>t</mi></msub><mtext> </mtext><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mo>⋅</mo><mo>∣</mo><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi><msub><mi>q</mi><mi>d</mi></msub><mo stretchy="false">(</mo><mo>⋅</mo><mo>∣</mo><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo fence="true">)</mo></mrow></mrow></semantics></math></span></div>
 </div>
 <p>其中 m<sub>t</sub> 标记需要学习的位置，M = ∑ m<sub>t</sub>，丢弃 M 为零的样本。在一次同步更新开始时 β = θ。域权重可以体现在采样比例里，也可以写进损失。后面会看到，两边都加权很容易重复计算。</p>
-
-<p>同一套接口还可以接入以前的自己。GLM-5 在推理、Agent 和通用 RL 依次训练后，用前面几个阶段的检查点当老师，再混合对应任务做跨阶段 OPD。这个做法适合找回后练一项能力时丢失的旧本领。<a class="cite" href="#r10">[10]</a></p>
 <h3>老师判断每一步，谁来检查最后的结果？</h3>
 <p>在增长率任务里，学生可以每一步工具调用都写得规规矩矩，最后却把分母用错了。MiMo-V2-Flash 报告的式 (9) 把两类信号加在一起。老师给每个 token 的反馈，验证器为整条回答提供结果优势，α 决定后者的影响。<a class="cite" href="#r9">[9]</a></p>
 
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>A</mi><mi>t</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">x</mi></mrow></msubsup><mo>=</mo><mi mathvariant="normal">sg</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">[</mo><mi>log</mi><mo>⁡</mo><mfrac><mrow><msub><mi>q</mi><mi>d</mi></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mi>p</mi><mo stretchy="false">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></mfrac><mo fence="true">]</mo></mrow><mo>+</mo><mi>α</mi><msub><mi>A</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow></semantics></math></span></div>
 
 <p>若结果优势来自同题多次回答的相对分数，就得保留足够的组内样本。只靠老师给逐步优势时，一道题采一条回答就能更新。GLM-5 的跨阶段蒸馏就把组大小设成了 1。<a class="cite" href="#r10">[10]</a></p>
-<p>到这里，多教师蒸馏已经能把不同训练流程接到一起。它也有一笔实在的账要算。三个团队明明都已经交出了权重，为什么还要让学生重新生成、老师重新打分，再反传一遍？</p>
-</section>
-
-<section id="merge">
-<h2>如果直接合并权重就够了呢？</h2>
-<p>拿到同一份 SFT 模型分出来的数学、代码和工具专家，我会先跑一次参数合并（Model Merge）。它不需要重新采样，也不需要反向传播。即使最后决定做 MOPD，这份便宜的基线也能告诉我们，重新训练多换回了多少能力。</p>
-
-<h3>从平均权重到合并任务向量</h3>
-<p>记公共起点为 θ<sub>0</sub>，专家为 θ<sub>d</sub>。直接平均给每个专家一个系数，系数之和为 1。任务算术（Task Arithmetic）先减去公共起点，再决定各项专长加回多少。<a class="cite" href="#r21">[21]</a><a class="cite" href="#r22">[22]</a></p>
-<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi>d</mi></msub><mo>=</mo><msub><mi>θ</mi><mi>d</mi></msub><mo>−</mo><msub><mi>θ</mi><mn>0</mn></msub></mrow></semantics></math></span></div>
-<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>θ</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>+</mo><munder><mo>∑</mo><mi>d</mi></munder><msub><mi>λ</mi><mi>d</mi></msub><msub><mi mathvariant="normal">Δ</mi><mi>d</mi></msub></mrow></semantics></math></span></div>
-<p>当 λ 之和为 1 时，展开就是加权平均。允许系数和改变，就能调节总更新强度。若三个专家分别只改动三个互不重叠的参数，各自加 1，平均后每一项都只剩 ⅓。把三个增量相加，理论上就能同时保留三项。这个例子解释了任务算术为什么可能明显优于简单平均。</p>
-<p>再看冲突。数学和格式专家在同一个坐标上分别更新 +0.6 和 −0.6，平均后这个坐标退回原点。TIES-Merging 先裁掉小幅变化，再为每个坐标选主导符号，只合并符号一致的更新。<a class="cite" href="#r23">[23]</a> 它能减少抵消，但如果「需要多推理」和「必须立即结束」各自只在某些输入条件下成立，单靠这个坐标的符号，无法判断现在遇到了哪种输入。</p>
-<p>还有一层限制。神经网络对参数通常是非线性的，把参数插值后再算概率，通常得不到两个教师概率的插值。可以先扫几个合并系数，在各域开发集上画出分数随系数的变化。若中间区域恰好能同时保留两项，直接合并就很有竞争力。若一个域刚有起色另一个就大幅下降，再用数据去学习条件化的取舍。</p>
-<h3>同一组专家，怎样权衡成本和效果？</h3>
-<div class="scroll"><table>
-<thead><tr><th>决策项</th><th>参数合并</th><th>多教师 OPD</th></tr></thead>
-<tbody>
-<tr><td>所需材料</td><td>能对齐的权重。任务算术还要有共同起点。可以没有原始训练样本。</td><td>覆盖目标任务的题目、采样环境和在线教师打分能力。可以不拿教师权重。</td></tr>
-<tr><td>额外成本</td><td>读写、合并、扫系数和评测，无须反传或重新生成训练轨迹。</td><td>学生生成、教师前向、学生反传及版本同步。多轮工具环境可能是主要开销。</td></tr>
-<tr><td>结构限制</td><td>常规逐坐标合并要求形状、语义与排列对应。MoE 专家顺序错位尤其危险。</td><td>师生层数、宽度和专家数可不同。逐 token KL 仍要求事件空间可对齐。</td></tr>
-<tr><td>失败模式</td><td>增量被稀释、相反方向抵消、破坏层间配合。改系数通常同时影响所有输入。</td><td>学生走不到关键状态、路由选错老师、长短任务争抢更新、训练后遗忘。</td></tr>
-<tr><td>交付</td><td>一份模型。适合频繁试版、同源且改动有限的分支。</td><td>一份模型。推理时不再依赖教师，可按失败轨迹追加针对性训练。</td></tr>
-</tbody></table></div>
-<p>二者都能省去线上多模型调度。MOPD 多花的训练成本，换来的是每道题都有明确的行为学习目标。部署时仍然只有共享学生，因此「这道题该答多长、用不用工具」的判断必须能从输入读出来。如果训练端用私有标签选老师，学生端却看不到区分条件，相同输入上的互斥要求就只能折中。</p>
-<h3>用同一张成绩单决定是否值得再训</h3>
+</details>
+<h3 id="merge">已经有了专家权重，为什么还要花算力做 MOPD？</h3>
+<p>从同一个模型分出来的专家，值得先试参数合并（Model Merge）。最简单的做法是平均权重。更强的基线是任务算术，先算出各专家相对起点的参数增量，再调节每个增量的系数。<a class="cite" href="#r21">[21]</a><a class="cite" href="#r22">[22]</a></p>
+<table class="kl-table"><thead><tr><th>比较项</th><th>参数合并</th><th>MOPD</th></tr></thead><tbody>
+<tr><th>合什么</th><td>权重或参数增量，通常要求参数能逐项对齐。</td><td>同一前缀下的行为分布。模型大小可不同，比较的 token 要能对齐。</td></tr>
+<tr><th>额外成本</th><td>调系数并评测，无需重新生成或反向传播。</td><td>学生采样、教师评分、反向传播和版本同步。</td></tr>
+<tr><th>容易失败的地方</th><td>参数更新互相抵消，专长被稀释。</td><td>学生走不到关键状态，教师选错，或短任务的权重被挤掉。</td></tr>
+</tbody></table>
+<p>比如同一模型既要能长推理，又要能在低预算下立即回答。调一个全局合并系数，很难单独修复某类输入。MOPD 可以把不同预算的题交给不同专家，再用实际失败的题目补训。前提是学生也能从输入读到预算条件。</p>
+<p>小米以 Qwen3-30B-A3B 为共同起点的实验里，平均权重、任务算术和 MOPD 的跨域归一化分数依次是 <strong>0.3280、0.8574、0.9373</strong>。但在 IFBench 上，任务算术还领先 MOPD 0.34 分。选法取决于要保住哪项能力，以及额外算力换来了什么。<a class="cite" href="#r13">[13]</a></p>
+<details><summary>实验　同一组专家下，参数合并、离线微调、RL 和 MOPD 的分项对照</summary>
 <p>小米 MOPD 论文表 2 比较了相同 SFT 起点、同一组评测下的不同方法。下面选取三列原始分数，最后一列沿用论文跨域归一化结果。SWE 指 SWE-bench Verified。原始分数越高越好，归一化的 0 和 1 分别表示初始学生和对应领域老师。<a class="cite" href="#r13">[13]</a></p>
 <div class="scroll"><table class="scores">
 <thead><tr><th>方法</th><th>AIME ’25</th><th>IFBench</th><th>SWE</th><th>归一化</th></tr></thead>
@@ -596,15 +711,30 @@ h3[id],div[id]{scroll-margin-top:10px}
 <tr><td>MOPD</td><td>51.46</td><td>77.89</td><td>50.40</td><td>0.9373</td></tr>
 </tbody></table></div>
 <p>只和平均权重比较，会高估 MOPD 的增益。换成任务算术，归一化差距从 0.6093 缩到 0.0799。MOPD 在 SWE-bench Verified 多拿 1.60 分，在 IFBench 却少了 0.34 分。表中没有给出这两个差值的统计显著性，也没有把所有方法放在等 GPU 小时预算下。若产品最看重指令遵循，不能单凭最后一列决定上线哪版。</p>
-<details><summary>参数合并和在线蒸馏能否一起做？</summary>
+</details>
+<details><summary>原理　任务算术、TIES 和用合并结果初始化学生</summary>
+<p>记公共起点为 θ<sub>0</sub>，专家为 θ<sub>d</sub>。直接平均给每个专家一个系数，系数之和为 1。任务算术（Task Arithmetic）先减去公共起点，再决定各项专长加回多少。<a class="cite" href="#r21">[21]</a><a class="cite" href="#r22">[22]</a></p>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi>d</mi></msub><mo>=</mo><msub><mi>θ</mi><mi>d</mi></msub><mo>−</mo><msub><mi>θ</mi><mn>0</mn></msub></mrow></semantics></math></span></div>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>θ</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>+</mo><munder><mo>∑</mo><mi>d</mi></munder><msub><mi>λ</mi><mi>d</mi></msub><msub><mi mathvariant="normal">Δ</mi><mi>d</mi></msub></mrow></semantics></math></span></div>
+<p>当 λ 之和为 1 时，展开就是加权平均。允许系数和改变，就能调节总更新强度。若三个专家分别只改动三个互不重叠的参数，各自加 1，平均后每一项都只剩 ⅓。把三个增量相加，理论上就能同时保留三项。这个例子解释了任务算术为什么可能明显优于简单平均。</p>
+<p>再看冲突。数学和格式专家在同一个坐标上分别更新 +0.6 和 −0.6，平均后这个坐标退回原点。TIES-Merging 先裁掉小幅变化，再为每个坐标选主导符号，只合并符号一致的更新。<a class="cite" href="#r23">[23]</a> 它能减少抵消，但如果「需要多推理」和「必须立即结束」各自只在某些输入条件下成立，单靠这个坐标的符号，无法判断现在遇到了哪种输入。</p>
+<p>还有一层限制。神经网络对参数通常是非线性的，把参数插值后再算概率，通常得不到两个教师概率的插值。可以先扫几个合并系数，在各域开发集上画出分数随系数的变化。若中间区域恰好能同时保留两项，直接合并就很有竞争力。若一个域刚有起色另一个就大幅下降，再用数据去学习条件化的取舍。</p>
 <p>还有一条折中路线。2026 年 11 月的 P²-MOPD 把专家权重当作参数先验，同时学习混合系数和学生参数。它在 1.7B、4B 的四域实验上加快了恢复。<a class="cite" href="#r24">[24]</a> 实际项目里可以先把「直接合并」「从原学生做 MOPD」「从合并结果继续 MOPD」放在同一张成本表上。第三种是简易初始化对照，与联合训练系数的论文方案有区别。</p>
 </details>
-
-<p>这也给出了一个选择标准。若任务算术已经守住关键能力，直接交付合并版就很合理。若不同输入需要相反的行为，或者希望针对某类错误追加训练，MOPD 可以利用逐题反馈学习这些区别。不过在计算并发送增长率这类跨域任务上，训练系统得先回答一个新问题。老师应该怎么选？</p>
+<p>如果合并版已经达到发布要求，可以到这里为止。如果仍要做 MOPD，先拿一次小规模训练回答四个问题。</p>
 </section>
-
 <section id="practice">
-<h2>一道题牵涉三种能力，该听哪位老师的？</h2>
+<div class="part">06　合板训练</div>
+<h2>为什么单域能涨，混在一起却掉分？</h2>
+<p>假设数学、代码和工具专家都通过了各自的评测。合板后，代码继续涨，短指令和工具调用却变差了。先沿一条样本从选教师到更新参数的顺序检查。</p>
+<h3>一、教师会做题，能看懂学生的错误吗？</h3>
+<p>小米做过一次教师替换实验。固定另外两个领域，只把同源数学老师换成绝对能力更强的 Qwen3-235B-A22B。初始逐 token KL 从约 0.04 升到 0.19，学生的数学表现反而下降，Top-k 那组还出现发散。<a class="cite" href="#r13">[13]</a> 强教师能独立解出题，不代表它在学生常走的路径上也能给出容易学的提示。</p>
+<p>先抽一批学生的真实轨迹，让同源专家和外部专家分别打分。对比失败位置的 KL、优势分布和裁剪比例，再看短训能否恢复。若学生连工具调用格式都不会，先用少量示范预热。若同一输入有多个推理档位，核对教师路由和学生看到的档位是否一致。</p>
+<details><summary>案例　预热对哪些任务更有用？</summary>
+<p>这就回到了文章开头的示范学习。假如学生还不会调用搜索工具，老师擅长判断搜索结果的能力就很难派上用场。可以先拿少量教师示范给学生预热，再进入 OPD。2026 年 6 月的 Nemotron 3 Ultra 在学生已经做过可验证奖励强化学习后，仍专门安排了这个步骤。它有十多位教师，部分来自各自独立的 SFT 流程。<a class="cite" href="#r12">[12]</a></p>
+<p>在这份报告的预热消融里，BrowseComp 从不预热的 33.0 提高到 44.4，无工具 HLE 却只从 26.3 提高到 26.7。2026 年 8 月的 Simple-OPD 实验也观察到，部分答案错误的推理示范仍能提供预热收益。<a class="cite" href="#r18">[18]</a> 预热能帮助师生走到相似的状态。若学生缺的是解题知识，只学格式就很难补齐差距。</p>
+</details>
+<details><summary>跨域题　让多位教师同时打分，为什么可能压低正确动作的概率？</summary>
 <p>计算增长率时，数学教师希望学生继续演算。准备发消息时，格式教师希望它只保留一句简短结论。若每一步都请两位老师投票，它们可能在彼此不擅长的地方否决对方。正反向 KL 的区别在这里又出现了一次。</p>
 
 <p>如果多个老师同时评论同一个前缀，合起来的目标还跟 KL 的方向有关。假设各教师概率为正、权重和为 1，学生可自由选择分布。最小化各教师正向 KL 的加权和，最优分布是算术平均。反向 KL 则对应归一化的几何平均。<a class="cite" href="#r28">[28]</a></p>
@@ -617,14 +747,7 @@ h3[id],div[id]{scroll-margin-top:10px}
 </details>
 
 <p>单域题可以直接按领域选老师。对真正需要组合能力的请求，另外采集完整任务，交给能覆盖全过程的教师打分，或用能同时检查计算结果和实际操作的验证器补监督。若尝试拆段，先确认每个老师能读懂前面工具调用留下的上下文，再检查交接处是否漏掉动作。</p>
-<p>领域标签有时还不够。2026 年 7 月的 Kimi K3 把通用任务、通用 Agent、编程 Agent 各分为 low、high、max 三种推理强度，训练时按领域和预算从九位老师中选一位，对逐 token 优势做双侧裁剪。<a class="cite" href="#r14">[14]</a> 同一道题要求尽快回复，和允许充分推理，可能对应两种不同的好回答。这个条件也要让学生看得到。</p>
-<h3>找到了对口的老师，还要看学生能不能跟上</h3>
-
-<p>小米的替换实验很有启发。固定另外两个领域，只把同源数学老师换成绝对能力更强的 Qwen3-235B-A22B。初始逐 token KL 从约 0.04 升到 0.19，学生的数学表现反而下降，Top-k 那组还出现发散。<a class="cite" href="#r13">[13]</a> 强教师能独立解出题，不代表它在学生常走的路径上也能给出容易学的提示。</p>
-
-<p>这就回到了文章开头的示范学习。假如学生还不会调用搜索工具，老师擅长判断搜索结果的能力就很难派上用场。可以先拿少量教师分布里的数据给学生预热，再进入 OPD。2026 年 6 月的 Nemotron 3 Ultra 在学生已经做过可验证奖励强化学习后，仍专门安排了这个步骤。它有十多位教师，部分来自各自独立的 SFT 流程。<a class="cite" href="#r12">[12]</a></p>
-<p>在这份报告的预热消融里，BrowseComp 从不预热的 33.0 提高到 44.4，无工具 HLE 却只从 26.3 提高到 26.7。2026 年 8 月的 Simple-OPD 实验也观察到，部分答案错误的推理示范仍能提供预热收益。<a class="cite" href="#r18">[18]</a> 预热能帮助师生走到相似的状态。若学生缺的是解题知识，只学格式就很难补齐差距。</p>
-
+</details>
 <details><summary>开训前的四项检查</summary>
 <p class="hint">以下是从上述实验和本站训练、评测笔记提炼的工程建议。阈值需要用自己的基线、重复评测波动和发布要求确定。</p>
 <ol>
@@ -634,68 +757,34 @@ h3[id],div[id]{scroll-margin-top:10px}
 <li><strong>同时验收能力和代价。</strong> 每次保存检查点都看分域恢复率、绝对分差、最差子集、格式通过率、输出长度和工具调用次数。系统侧记录每秒有效训练 token、每域教师队列 P95、总 GPU 小时和超时损耗。事先定好哪些关键行为回退就保留旧版，避免只凭最高宏平均选模型。</li>
 </ol>
 </details>
-
-<p>选好教师，再拿一批真实的学生回答去试打分。这一步很快会碰到我们讨论反向 KL 时暂时放下的那个问题。老师究竟要传回一个概率，还是整个词表？当教师增加到十几位时，这个选择足以改变整套训练系统。</p>
-</section>
-<section id="scale">
-<h2>十几位老师同时在线，怎样算得起这笔账？</h2>
-
-<p>在学生完整回答上做因果前向（prefill），教师可以并行计算每个前缀对应的预测，不用再从头生成一遍答案。真正影响架构选择的是接下来要存什么、传什么，以及学生用什么损失。</p>
-<div class="scroll"><table>
-<thead><tr><th>每个位置</th><th>教师返回什么</th><th>学生得到什么</th></tr></thead>
-<tbody>
-<tr><td>采样动作</td><td>选中 token 的一个 logprob</td><td>套用前文的策略梯度。传输小，稀有动作的估计噪声大。</td></tr>
-<tr><td>教师 Top-k</td><td>k 个 ID 与相应的对数概率</td><td>每步多看一些候选。要明确尾部与归一化如何处理。</td></tr>
-<tr><td>全词表</td><td>全部 logits，或可重建它们的隐状态和对应输出头</td><td>在已访问的前缀上直接算 KL。省去动作采样方差，仍有题目和轨迹采样方差。</td></tr>
-</tbody></table></div>
+<h3 id="scale">二、教师打的分，真的落在正确的 token 上吗？</h3>
+<p>同一个 batch 按教师拆开打分，再按原顺序拼回。哪怕只错了一行，代码教师的反馈就可能落到数学题上。先用样本 ID、教师版本和 token 位置逐条核对，再跑一次冻结副本测试。</p>
+<p>把教师换成学生的冻结副本，关闭 dropout，在两端输入同一串 token。此时有效位置上的优势应接近零。若只在工具返回后的第一个 token 上出现尖峰，先查拼接模板和位移。如果所有位置都偏，核对温度、词表、精度和权重版本。</p>
+<p>用户输入和工具返回留在上下文里，损失只算学生生成的位置。工具调用的参数和真正生成的结束符也要算进去。若师生分词器不同，先对齐两边表示的事件，不能直接按 token ID 相减。<a class="cite" href="#r16">[16]</a></p>
+<details><summary>系统实现　十多位教师如何共用显存和调度队列？</summary>
 <p>做一笔粗算。假设有 32,768 个待打分位置、词表大小 131,072，教师每个 logit 用 2 字节。存满是 <strong>8 GiB</strong>。若仅存 8,192 维的末层隐状态，同精度下是 <strong>512 MiB</strong>。若只传每个位置一个 FP32 对数概率，则是 <strong>128 KiB</strong>。这些是单条轨迹的裸数据量，没算权重、临时缓冲和通信开销。</p>
 
 <p>不同团队给出了不同答案。2026 年 4 月发布的 DeepSeek-V4 仍让领域专家各自做微调和 RL，用多教师 OPD 接替原先的混合 RL。为了降低单动作估计的方差，他们选择计算全词表反向 KL，服务十多位教师。<a class="cite" href="#r11">[11]</a> 于是问题就从「怎么估计」变成「如何避免长期保存这 8 GiB 数据」。</p>
 
 <p>DeepSeek-V4 选择缓存末层隐状态，训练时再载入对应的输出头重建 logits，按教师编号安排样本，减少输出头切换。<a class="cite" href="#r11">[11]</a> 小米论文则让教师作为独立打分服务，在其他序列仍在生成时就处理先完成的请求。<a class="cite" href="#r13">[13]</a> 前者降低全词表物化成本，后者把打分延迟藏进采样时间。即使墙钟时间几乎没变，教师占用的设备和总 GPU 小时仍要算进预算。</p>
-<details><summary>Top-k 细节　为什么截断后要加上 q − p？</summary>
-<p>考虑只保留教师排名前 k 的集合 K，p 和 q 仍取自各自的全词表归一化概率。小米 MOPD 论文式 (5) 使用下式。<a class="cite" href="#r13">[13]</a></p>
-<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mi>K</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>K</mi></mrow></munder><mrow><mo fence="true">[</mo><msub><mi>p</mi><mi>v</mi></msub><mi>log</mi><mo>⁡</mo><mfrac><msub><mi>p</mi><mi>v</mi></msub><msub><mi>q</mi><mi>v</mi></msub></mfrac><mo>−</mo><msub><mi>p</mi><mi>v</mi></msub><mo>+</mo><msub><mi>q</mi><mi>v</mi></msub><mo fence="true">]</mo></mrow></mrow></semantics></math></span></div>
-<p>单项 p log(p/q) 对 p 的导数在 p = q 时等于 1。全词表下，概率总和约束能让常数项抵消。截断后，集合里的概率总和可以变，直接删掉尾部会改变最优点。补上 −p + q 后导数变为 log(p/q)，在 p = q 时为零。集合外的概率如何分配依然没有逐项约束。这和把 Top-k 内部重新归一化再算 KL 是两个目标。</p>
 </details>
-
-<h3>把一批轨迹从采样追到更新</h3>
-
-<p>下面用每条序列等权的采样动作版作为对照。假设采样器与训练器用相同权重、相同精度和未经截断的分布，一批只更新一次。<code>score_next</code> 返回每个目标 token 在前一位置预测下的 logprob，教师按样本路由后把结果还原到原始顺序。</p>
-<pre><code># 伪代码 · 每行一条轨迹，位置维已对齐
-batch = rollout(student, prompts, temperature=1, top_p=1)
-m = batch.assistant_action_mask
-assert m.any(dim=-1).all()
-with no_grad():
-    log_q = score_next(frozen_teachers, batch, route=batch.domain)
-log_p = score_next(student, batch)
-adv = (log_q - log_p.detach()).masked_fill(~m, 0)
-token_loss = -adv * log_p.masked_fill(~m, 0)
-loss = (token_loss.sum(-1) / m.sum(-1)).mean()
-optimizer.zero_grad()
-loss.backward()
-optimizer.step()</code></pre>
-<p>工程上先做一个很便宜的测试。把教师换成学生的冻结副本，关闭 dropout，在两端输入同一串 token。此时有效位置上的优势应接近零。若只在工具返回后的第一个 token 上出现尖峰，先查拼接模板和位移。如果所有位置都偏，核对温度、词表、精度和权重版本。</p>
-
-<h3>同步版本没问题，为什么加速后又开始掉分？</h3>
+<details><summary>异步训练　区分实际采样、近端快照和当前学生</summary>
 <p>为了不让所有 GPU 等待最慢的一条工具轨迹，采样、教师打分和学生更新可以并行。代价是某条长回答刚刚拿到教师反馈时，学生可能已经更新过好几次。此时原先公式里唯一的 p 分成了三个版本。</p>
 
 <p>当长任务跨了多次更新才结束，实际生成 token 的行为策略 b、作为这轮更新基准的近端快照 p<sub>0</sub>、正在反传的 p<sub>θ</sub> 可能不同。Nemotron 3 Ultra 把它们拆开。以下都取同一前缀上的同一动作。<a class="cite" href="#r12">[12]</a></p>
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mi>t</mi></msub><mo>=</mo><mi mathvariant="normal">sg</mi><mo>⁡</mo><mo stretchy="false">[</mo><mi>log</mi><mo>⁡</mo><msub><mi>q</mi><mi>d</mi></msub><mo>−</mo><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">]</mo></mrow></semantics></math></span></div>
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>c</mi><mi>t</mi></msub><mo>=</mo><mi mathvariant="normal">sg</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">[</mo><mfrac><msub><mi>p</mi><mn>0</mn></msub><mi>b</mi></mfrac><mo fence="true">]</mo></mrow><mo separator="true">,</mo><mspace width="2em"/><msub><mi>r</mi><mi>t</mi></msub><mo>=</mo><mfrac><msub><mi>p</mi><mi>θ</mi></msub><msub><mi>p</mi><mn>0</mn></msub></mfrac></mrow></semantics></math></span></div>
 <p>c<sub>t</sub> 处理从行为策略到基准策略的动作偏差，r<sub>t</sub> 衡量学习器偏离基准多远，后者可做 PPO 式裁剪。即便更新刚开始 r<sub>t</sub> = 1，c<sub>t</sub> 也可能远离 1。对跨版本生成的长轨迹，至少按片段记录行为版本和真实采样 logprob。</p>
-<p>这正好接上本站的<a href="./score-centering-logits-replay.html#rl-opd">训推不一致与 OPD 误差推导</a>。同一份权重跨引擎重算，测的是实现差异。固定引擎再换快照，测的是版本滞后。分别在同一批前缀上测，才知道该先改精度还是缩短队列。若 top-p 已删去目标策略支持的动作，或学生早已进了另一条轨迹，逐 token 比率无法补回没访问过的状态。<a class="cite" href="#r15">[15]</a></p>
-
-<p>还有一种偏差，即使三个版本完全一致也会发生。我们本来计划让不同领域各占一半，为什么真正更新时，模型几乎一直在学写代码？答案藏在上面伪代码的 <code>sum(-1)</code> 和 <code>mean()</code> 里。</p>
-</section>
-
-<section id="mixture">
-<h2>两类题各占一半，为什么代码占了九成损失权重？</h2>
-<p>沿用刚才的训练器，设每批有 50 条数学题和 50 条代码题。数学题平均生成 1,024 个有效 token，代码题平均 9,216 个。如果把所有 token 的损失加起来再除以总数，代码占了 90% 的项。即便一条采样配置都没改，只要学生开始写更长的代码，训练目标的实际配比就会变。</p>
+<p>具体推导见本站的<a href="./score-centering-logits-replay.html#rl-opd">训推不一致与 OPD 误差推导</a>。同一份权重跨引擎重算，测的是实现差异。固定引擎再换快照，测的是版本滞后。分别在同一批前缀上测，才知道该先改精度还是缩短队列。若 top-p 已删去目标策略支持的动作，或学生早已进了另一条轨迹，逐 token 比率无法补回没访问过的状态。<a class="cite" href="#r15">[15]</a></p>
+</details>
+<h3 id="mixture">三、数学和代码各抽一半，为什么代码占了九成权重？</h3>
+<p>设每批有 50 条数学题和 50 条代码题。数学题平均生成 1,024 个有效 token，代码题平均 9,216 个。如果把所有 token 的损失加起来再除以总数，代码占了 90% 的项。即便一条采样配置都没改，只要学生开始写更长的代码，训练目标的实际配比就会变。</p>
+<p>先核对每个领域实际进入训练的题量、有效 token 数和最终损失系数。希望每题等权，就先在题内平均，再对题平均。希望每个 token 等权，就按全局有效 token 总数归一化。已经改了采样比例时，别把同一比例又乘进损失。</p>
+<details><summary>实验三　固定题量，拉长代码回答，看看有效权重怎样变化</summary>
 <p>把第 i 条回答的平均损失写成 ℓ<sub>i</sub>，有效长度写成 M<sub>i</sub>。两种常见的归一化只差一个系数。</p>
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">q</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mi mathvariant="normal">ℓ</mi><mi>i</mi></msub><mo separator="true">,</mo><mspace width="2em"/><msub><mi>L</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>M</mi><mi>i</mi></msub><msub><mi mathvariant="normal">ℓ</mi><mi>i</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>M</mi><mi>i</mi></msub></mrow></mfrac></mrow></semantics></math></span></div>
 <figure class="lab" id="mix-lab">
-<h3>实验三　固定题量，拉长代码轨迹</h3>
+
 <p>数学题固定为 1,024 个有效 token。绿色代表代码，棕色代表数学。</p>
 <div class="controls">
 <label>代码题比例<output id="shareval" for="share">50%</output><input id="share" type="range" min="1" max="99" value="50"></label>
@@ -709,6 +798,8 @@ optimizer.step()</code></pre>
 <p id="mix-result" aria-live="polite">按 token 平均时，代码题量约占 10.0% 就能分到一半权重。</p>
 <figcaption>这里算的是各域在损失中的系数总和。真实梯度还取决于优势大小、方向、裁剪和优化器。把系数调平并不保证两域进步一样快。</figcaption>
 </figure>
+</details>
+<details><summary>工程排查　超时、掩码、分布式归一化与重复加权</summary>
 <p>实际配比还会在几处改变。把一次训练的日志顺着数据流排一遍，通常比先改学习率更容易定位问题。</p>
 <ul>
 <li><strong>发出去多少题，最终收回多少题？</strong> 按域记录请求数、超时率、截断率和进入更新的条数。慢任务如果总被丢弃，采样时给的份额就兑现不了。再按 rollout 版本滞后分桶，检查慢任务是不是总在用旧策略。</li>
@@ -716,7 +807,8 @@ optimizer.step()</code></pre>
 <li><strong>分布式平均发生在哪一层？</strong> 若目标是全局 token 平均，应跨数据并行分片和累积步统计有效总数，按框架梯度求和或求平均的约定缩放。用同一批长短混合数据比一次单卡与分片梯度，就能查出「先各卡平均，再平均各卡」带来的偏差。</li>
 <li><strong>域权重乘过几次？</strong> 每条等权时，若实际抽样概率为 s<sub>d</sub>，目标比例为 w<sub>d</sub>，可乘 w<sub>d</sub>/s<sub>d</sub> 修正，前提是目标域有样本且域内分布匹配。已经按 8∶2 抽题，再乘 8∶2，系数就变成 16∶1。</li>
 </ul>
-<h3>真实训练里，短任务可能只拿到 1% 的 token</h3>
+</details>
+<details><summary>Open-MOPD　短任务只占 1% 的 token，如何重新分配？</summary>
 <p>Open-MOPD 做了一次很有价值的排除实验。它在 SmolLM3-3B-Base 上用已知领域标签选教师，先排除了路由不准。即便如此，数学与代码仍占约 99% 的训练 token，指令遵循（IF）只占约 1%。在这个设置下，研究者把主要原因定位在训练预算失衡，优先修正每个领域占用的有效 token 份额。<a class="cite" href="#r25">[25]</a></p>
 <p>设这一批 d 域占所有有效 token 的比例为 s<sub>d</sub>，希望它在损失中占 g<sub>d</sub>。先按实测份额倒推每个 token 的权重。比如占 1% 的短域要分到三分之一，就需要约 33 倍的系数。</p>
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>w</mi><mi>d</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msubsup><mo>=</mo><mfrac><msub><mi>g</mi><mi>d</mi></msub><msub><mi>s</mi><mi>d</mi></msub></mfrac></mrow></semantics></math></span></div>
@@ -725,7 +817,8 @@ optimizer.step()</code></pre>
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>b</mi><mi>d</mi></msub><mo>=</mo><msubsup><mi>w</mi><mi>d</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msubsup><mtext> </mtext><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">p</mi></mrow><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mo stretchy="false">(</mo><msub><mi>m</mi><mi>d</mi></msub><mi mathvariant="normal">/</mi><mover accent="true"><mi>m</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mi>α</mi></msup><mo separator="true">,</mo><mn>0.05</mn><mo separator="true">,</mo><mn>20</mn><mo fence="true">)</mo></mrow></mrow></semantics></math></span></div>
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>w</mi><mi>d</mi></msub><mo>=</mo><mfrac><msub><mi>b</mi><mi>d</mi></msub><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>b</mi><mi>j</mi></msub><msub><mi>s</mi><mi>j</mi></msub></mrow></mfrac></mrow></semantics></math></span></div>
 <p>论文在 α 为正时把更多份额给尚有差距的域。若反过来除以奖励大小，越贴近教师的域反而越被放大。该文的一次反向加权实验在第 74 步停止。<a class="cite" href="#r25">[25]</a> 在自己的数据上，还要抽查高差距样本。教师拿错模板、温度不同和词表未对齐都会制造巨大差值，这些样本继续加权只会加重故障。</p>
-<h3 id="reward-refresh">学生已经更新，奖励还沿用上一轮的概率吗？</h3>
+</details>
+<h3 id="reward-refresh">四、一批回答更新四次，奖励还用旧概率吗？</h3>
 <p>假设一次采样得到 1,024 条回答，切成 4 个小批，每处理 256 条就更新一次参数。轮到第 4 批时，即使这 256 条回答第一次参加训练，生成它们的学生也已经落后了三次更新。<strong>冻结教师的打分可以复用。要衡量现在的师生差距，学生这一项要用第 4 次更新前的权重重算。</strong><a class="cite" href="#r25">[25]</a></p>
 <p>还是看「返回」这个动作。采样时学生给它 20%，老师给 30%。前三次更新让学生在这个位置给出了 40%。如果沿用旧奖励，第 4 次更新还会鼓励学生继续提高一个已经超过老师的概率。</p>
 <div class="scroll"><table class="scores">
@@ -784,7 +877,8 @@ for mb in minibatches(rollout_batch, K):
 </details>
 <p><strong>什么时候应该重新采样？</strong> 刷新奖励可以纠正同一个历史上的判断，却改变不了这段历史发生过的事实。旧学生已经点进了归档群，即便新学生很少再点错，这批数据里仍然有这么多归档群页面。单步概率比也只校正给定历史下的动作。</p>
 <p>实际排查时，按第 1 到第 K 次更新分别记录 log 概率比的分位数、裁剪比例和各域验证分数。若后几步的漂移持续增大、任务分同时下降，先缩小 K，或让后半批改用新采样的回答，再和 K = 1 的基线比较。若只是把一次更新拆成多个微批累积梯度，中间没有执行 <code>optimizer.step()</code>，就没有这里说的连续参数变化。</p>
-<p>下面的 Open-MOPD 消融把这三件事放在一起比较。要单独看奖励刷新的收益，比较 K = 4 时的最后两行即可。<a class="cite" href="#r25">[25]</a></p>
+<p>Open-MOPD 在 K = 4 的同配置对照里，刷新奖励后总分从 30.43 升到 31.24，数学却从 23.05 降到 22.42。这个差值是否超过评测波动还要复测。只保留总分，会错过这次回退。<a class="cite" href="#r25">[25]</a></p>
+<details><summary>消融实验　分开看 token 平衡、按差距加权和奖励刷新</summary>
 <div class="scroll"><table class="scores">
 <thead><tr><th>逐项对照</th><th>K</th><th>数学</th><th>代码</th><th>IF</th><th>总分</th></tr></thead>
 <tbody>
@@ -796,12 +890,18 @@ for mb in minibatches(rollout_batch, K):
 <tr><td>再刷新奖励</td><td>4</td><td>22.42</td><td>21.73</td><td>49.58</td><td>31.24</td></tr>
 </tbody></table></div>
 <p class="hint">Open-MOPD 表 4。K = 4 同时改变了 rollout 批量，因果比较应在相同 K 内做。作者的完整方案使用候选集上的稠密奖励，无法保证同样增益会出现在每一种单 token 实现上。<a class="cite" href="#r25">[25]</a></p>
-<p>只看末行总分，很容易错过一个上线风险。K = 4 时刷新奖励让总分提高了 0.81，数学却掉了 0.63。这个差值是否超过波动，需要复测。它足以说明为什么合板检查点要同时保留各域曲线。</p>
+</details>
 </section>
-
 <section id="release">
-<h2>总分提高以后，各个老师的本事留下了多少？</h2>
-<p>数学下降 0.63 分，代码提高 0.66 分，能不能算两者抵消？要看各自原来离老师多远。若一个领域的教师本来就只比学生高 1 分，掉半分已经丢掉了一半的提升空间。</p>
+<div class="part">07　验收与排障</div>
+<h2>合板后掉了两分，先回滚还是继续训？</h2>
+<p>假设代码领域的起点是 60 分，专家 80 分，线上旧版 74 分。学生合板中途到过 77 分，结束时只有 72 分。把这一个结果放到三个参照物旁边，处理方法就清楚了。</p>
+<table class="routes"><thead><tr><th>参照物</th><th>结果</th><th>接下来做什么</th></tr></thead><tbody>
+<tr><td>起点和专家</td><td>拿回了 12 / 20 = 60% 的增益。</td><td>抽查专家能做对、学生还做错的题，定位没学会的动作。</td></tr>
+<tr><td>线上旧版</td><td>下降 2 分。</td><td>同题、同预算配对复测。关键行为回退时保留旧版。</td></tr>
+<tr><td>中途检查点</td><td>下降 5 分。</td><td>回到 77 分的版本，查后续训练里哪个变化让旧能力丢失。</td></tr>
+</tbody></table>
+<details><summary>恢复率　怎样计算，什么时候超过 100% 也不可靠？</summary>
 <p>用同一套脚本分别评测合板前学生 S、该领域教师 T 和合板后学生 C。对越高越好的指标，把实际涨幅除以教师能提供的提升空间，得到每个领域的恢复率。<a class="cite" href="#r12">[12]</a><a class="cite" href="#r13">[13]</a></p>
 
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>d</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>d</mi></msub><mo>−</mo><msub><mi>S</mi><mi>d</mi></msub></mrow><mrow><msub><mi>T</mi><mi>d</mi></msub><mo>−</mo><msub><mi>S</mi><mi>d</mi></msub></mrow></mfrac></mrow></semantics></math></span></div>
@@ -818,14 +918,10 @@ for mb in minibatches(rollout_batch, K):
 <p>若 T 和 S 只差一点，抽样噪声就能把恢复率推得很高。若 T ≤ S，先检查教师资格。两种情况下都应单列原始分差和不确定性。对超过 100% 的结果，先在相同推理预算下做重复采样或按题配对的置信区间，再判断跨域迁移是否可信。</p>
 
 <p>恢复率也可以用来决定是否开始下一轮。例如 Nemotron 3 Ultra 做了两轮 MOPD，先让已经合板的学生成为下一轮专家的起点，再把新专长合回来。<a class="cite" href="#r12">[12]</a> 但这时要重新记录 S 和 T，并保留上一版的绝对分数。换了起点和老师，两个百分比就不再直接可比。</p>
-<p>还有一个更现实的参照物。用户昨天用的是线上旧版，今天用的是合板版。即使蒸馏恢复率为正，他们也可能遇到一个比昨天更差的模型。</p>
-</section>
-
-<section id="repair">
-<h2>合板后某一项掉了，先回滚还是继续训？</h2>
-<p>先把「下降」说清楚。假设代码专家 80 分，合板起点 60，线上旧版 74，新版 72。它拿回了老师增益的 60%，比起点高 12 分，作为一次版本发布却掉了 2 分。若中间检查点曾到 77 又跌到 72，还要排查训练后期的遗忘。<strong>同一个分数，换三个参照物，就对应三种处理办法。</strong></p>
+</details>
+<details><summary>实验四　用自己的五个分数判断该查哪一段</summary>
 <figure class="lab" id="diagnosis">
-<h3>实验四　用五个分数判断该查哪一段</h3>
+
 <p>填入同一评测、同一预算下的百分制分数。这里只比较点估计，最终发布还需要逐题复测。</p>
 <div class="grades">
 <label>起点 S<input type="number" min="0" max="100" step="any" value="60" id="start-score"></label>
@@ -839,12 +935,12 @@ for mb in minibatches(rollout_batch, K):
 <tbody><tr><td id="recovery">60.0%</td><td id="gain">+12.00</td><td id="regression">−2.00</td><td id="late">−5.00</td></tr></tbody></table>
 <p id="advice" aria-live="polite">优先复测线上回退，再比较此前检查点，定位开始丢分的训练区间。</p>
 </figure>
-<h3>第一步　确认这两分是不是真的丢了</h3>
+</details>
+<h3 id="repair">确认发生回退后，怎样找出原因？</h3>
 <p>固定提示词、工具版本、上下文、推理档位和输出上限。旧版与新版对同一批题逐题配对。若发现新版经常撞到长度上限，再增加一组更长预算对照。放宽后恢复，说明至少一部分差距来自答题长度或停止行为。线上预算若不变，这个回退依然需要处理。</p>
 <p>比如 1,000 道二值题，旧对新错 50 道，旧错新对 30 道，净差就是 −2 个百分点。先各抽一批损失题和新增成功题看失败类型，再按题对差值做配对 bootstrap。多次采样时应以题目为单位重采，避免把同一道题的 32 个答案当作 32 道独立题。若差异区间跨零，扩充留出题或增加重复实验后再归因。</p>
 <p>对错误对象写入、重复执行等硬性失败，先暂停放量或回到已验收版本，保留触发轨迹、学生快照和对应教师。后面的诊断可以在离线分支继续。</p>
-<h3>第二步　从掉分前的同一个快照跑四组对照</h3>
-<p>实际排查时，可以把下表的「掉分域」换成自己的问题域。比如指令遵循掉分，代码在涨。先固定训练起点、优化器状态、评测题与随机种子集合。比较某个域能不能学时，尽量匹配该域的有效曝光量。比较上线成本时，另报全局 token 和 GPU 小时。两种预算口径不能混为一谈。</p>
+<p>从掉分前的同一个检查点出发，每次只改一个因素。保持评测题、推理预算和优化器状态一致，先跑下面四组小实验。</p>
 <div class="scroll"><table>
 <thead><tr><th>最小对照</th><th>观测</th><th>下一步操作</th></tr></thead>
 <tbody>
@@ -854,16 +950,16 @@ for mb in minibatches(rollout_batch, K):
 <tr><td>D　同步且一批一步</td><td>份额相同，只有多次更新或异步时掉分。</td><td>先减小版本滞后，再单独启用奖励刷新、放宽队列或调整 K。逐项比对漂移、裁剪比例和每小时有效增益。</td></tr>
 </tbody></table></div>
 <p>若以上四组都解释不了，做一次去域实验。保持指令域的样本量和学习率，分别去掉数学、代码。若只去掉代码就能恢复，把代码更新前后的同一份指令验证损失记录下来，检查是否存在可复现的方向冲突。</p>
-<h3>第三步　分清资源不足和方向冲突</h3>
+<details><summary>梯度冲突　如何确认另一个领域的更新正在伤害旧能力？</summary>
 <p>令 g<sub>A</sub> 是受损域 A 的验证损失梯度，g<sub>B</sub> 是训练域 B 的梯度。如果单独沿 B 做一次很小的普通梯度下降，A 的损失变化可以近似写成</p>
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mi>A</mi></msub><mo stretchy="false">(</mo><mi>θ</mi><mo>−</mo><mi>η</mi><msub><mi>g</mi><mi>B</mi></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>L</mi><mi>A</mi></msub><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>≈</mo><mo>−</mo><mi>η</mi><mtext> </mtext><msubsup><mi>g</mi><mi>A</mi><mi mathvariant="normal">⊤</mi></msubsup><msub><mi>g</mi><mi>B</mi></msub></mrow></semantics></math></span></div>
 <p>内积为负意味着这一步可能伤到 A。若使用 Adam、动量或梯度裁剪，最好直接取优化器实际产生的参数差 Δθ，检查 g<sub>A</sub><sup>⊤</sup>Δθ 与更新前后的真实损失。不要用一个 batch 的负余弦给整个领域定性。诊断使用开发集，最终验收集留到选版后再开。</p>
 <p>可以从最近一个各域都过线的检查点重启，缩短连续训练单域的区间，让旧域定期重新参与采样。保留旧检查点当守住旧能力的教师，或在原有领域题上重放少量示范。对持续冲突的任务，再考虑 PMOPD 一类方法，记录各任务累计更新形成的低维子空间，在更新时保护重要方向，并用任务轮换减少遗忘。<a class="cite" href="#r26">[26]</a> 这类投影会限制新域自由度，要把新域损失一起报出来。</p>
-<h3>第四步　各科都过线，组合题仍然失败怎么办？</h3>
+</details>
+<details><summary>组合题　每个单项都过线，连起来却失败怎么办？</summary>
 <p>测试集里分别有「能生成补丁」「能正确调用工具」，线上却要在长日志里定位错误、修改文件、运行测试、根据失败再改。把两个单项各练好，训练期间可能一次都没有遇到过这个交接点。2026 年一项合板泛化研究考察了代码与 Agent、数学与长上下文、代码与长上下文三种组合。该设置中，SWE-bench Verified 从起点 6.63 升到 8.05，仍低于教师 9.84。<a class="cite" href="#r27">[27]</a></p>
 <p>做一次<strong>前缀替换</strong>。把学生送到正确的工具返回位置，再看它能否独立完成后半段。如果能，就补如何进入这个状态的多轮轨迹。如果接到正确历史仍不会做，补该位置的专长教师或可验证结果反馈。如果老师在交接处也失败，先训练覆盖整条任务的专家。只提高两类单项题的比例，仍然缺那段交互。</p>
-<h3>第五步　用实际发布条件选版</h3>
-<p>先在开发集设好必须守住的旧域、可容忍回退幅度、推理费用与时延上限。删去不满足硬约束的候选，再在余下检查点上比较目标域收益。若没有一版同时过线，保留旧版，从最接近约束的快照做短程修复。修复后要重测全部领域以及组合题，最后再用未参与调参的留出集验收。</p>
+</details>
 <details><summary>排障速查　从训练曲线回到具体失败样本</summary>
 <div class="scroll"><table>
 <thead><tr><th>看到的现象</th><th>先做的对照</th><th>接下来怎么判断</th></tr></thead>
@@ -874,13 +970,11 @@ for mb in minibatches(rollout_batch, K):
 <tr><td>调用格式正确，实际任务失败</td><td>从同一环境快照执行，核验目标对象、结果和额外副作用。</td><td>若教师也会犯错，补环境验证或结果优势。按域记录两种优势的尺度与符号冲突。</td></tr>
 </tbody></table></div>
 </details>
-
-<h3>最后，把老师拿掉，再做一次开头那道题</h3>
+<h3>最后，把教师拿掉</h3>
 <p>先只要求发消息。给学生三种开局，让它从搜索框开始、从误入的归档群开始、从点击发送但工具超时之后开始。三次都检查同一个结果，目标群恰好新增一条消息，归档群没有变化。这样才能分清学生会不会选群、会不会纠错，以及有没有在超时后重复发送。具体做法可以参考本站的 <a href="./mock-app-playbook.html#evaluation">Mock App 状态验收方法</a>。主观任务还需要<a href="./rubric-quality.html#protocol">独立校准评分标准</a>。</p>
 <p>再把统计脚本和增长率计算加回来。如果脚本执行正确、增长率算对、群也选对了，但发出去的还是脚本里的原始数字，就找到了下一轮训练最值得补的一段轨迹。学生需要学的是<strong>怎样把计算结果交给发送动作</strong>。多给它几千道孤立的数学题，很可能仍然练不到这一刻。</p>
-<p>回头看，最初让老师先做一遍，是为了把大模型已经掌握的做法教给小模型。让学生自己做，是为了发现老师的示范遗漏了哪些时刻。等到数学、代码、工具使用各有擅长的老师，同一个逐步反馈机制又能把它们教给同一个学生。这也是 OPD 从模型压缩走进大模型后训练末段的原因。</p>
+<p>这也解释了 OPD 为什么能从大模型教小模型，走到多专家合板。教师示范让学生先学会一套做法，学生自己采样让训练看见实际会犯的错。等到不同领域都有了自己的专家，仍然可以对着同一个学生的回答逐步教。最后验收的，是这个学生独立完成整件事的能力。</p>
 </section>
-
 <section id="sources">
 <div class="num">REFERENCES　/　2026.12.15</div>
 <h2>论文、模型报告与实现</h2>
@@ -924,7 +1018,6 @@ for mb in minibatches(rollout_batch, K):
 </ol>
 </section>
 </article>
-</div>
 </main>
 <footer><a href="./">← 返回 Blog</a><a href="#top">回到顶部 ↑</a></footer>
 </div>
@@ -1008,28 +1101,21 @@ for mb in minibatches(rollout_batch, K):
     el(id).onclick = () => { grades.forEach((x,i)=>x.value=values[i]); diagnose(); };
   }
   diagnose();
-  el('jump').onclick = () => {
-    const open = el('jump').getAttribute('aria-expanded') !== 'true';
-    el('jump').setAttribute('aria-expanded', String(open));
-    set('jump', open ? '收起详细目录　−' : '展开详细目录　＋');
-  };
-  const links = [...document.querySelectorAll('.toc a')];
-  const sections = links.map(a => document.querySelector(a.hash));
-  let active, scheduled = false;
-  function track() {
-    scheduled = false;
-    let current = links[0];
-    sections.forEach((s,i) => { if (s.getBoundingClientRect().top < 105) current = links[i]; });
-    if (active === current) return;
-    if (active) active.removeAttribute('aria-current');
-    current.setAttribute('aria-current','location'); active = current;
+  function reveal() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    const panels = [];
+    for (let n=target; n; n=n.parentElement) {
+      if(n.tagName==='DETAILS') panels.push(n);
+    }
+    if(target.id==='kl-trajectory') panels.push(target.querySelector('details'));
+    if(panels.length) {
+      panels.forEach(d=>d.open=true);
+      target.scrollIntoView();
+    }
   }
-  function requestTrack() {
-    if (!scheduled) { scheduled = true; requestAnimationFrame(track); }
-  }
-  addEventListener('scroll', requestTrack, {passive:true});
-  addEventListener('resize', requestTrack);
-  track();
+  addEventListener('hashchange', reveal);
+  reveal();
 })();
 </script>
 </body>
